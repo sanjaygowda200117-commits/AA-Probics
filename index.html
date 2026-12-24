@@ -19,7 +19,7 @@ body{margin:0;background:#f7f8f3;color:#122}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:700px){.grid{grid-template-columns:1fr}}
 input,button{width:100%;padding:13px;margin:6px 0;border-radius:10px;border:1px solid #ddd;font-size:15px}
 button{background:#0b6b32;color:#fff;border:0;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.85;cursor:wait}
+button:disabled{opacity:.95;cursor:default}
 .amazon{background:#ff9900;color:#111}.gold{background:#d4af37;color:#111}.wa{background:#25D366}
 .savedBtn{background:#25D366!important;color:#fff!important}
 .tabs{display:flex;gap:8px}.tabs button{background:#ddd;color:#111}.tabs button.active{background:#063d1e;color:#fff}
@@ -52,13 +52,19 @@ footer{background:#063d1e;color:#fff;text-align:center;padding:22px;font-weight:
 </div>
 
 <div class="grid">
-<div class="card"><h3>🟠 Amazon Orders</h3><p>Upload Amazon Invoice PDF</p><input type="file" id="amzFile" accept=".pdf"><button class="amazon" onclick="readPDF('Amazon',this)">Save Amazon Data</button></div>
-<div class="card"><h3>🟢 Website Orders</h3><p>Upload Website Invoice / Shipping Label PDF</p><input type="file" id="webFile" accept=".pdf"><button onclick="readPDF('Website',this)">Save Website Data</button></div>
+<div class="card"><h3>🟠 Amazon Orders</h3><p>Upload Amazon Invoice PDF</p>
+<input type="file" id="amzFile" accept=".pdf" onchange="resetBtn('amzBtn','Save Amazon Data')">
+<button id="amzBtn" class="amazon" onclick="readPDF('Amazon',this)">Save Amazon Data</button></div>
+
+<div class="card"><h3>🟢 Website Orders</h3><p>Upload Website Invoice / Shipping Label PDF</p>
+<input type="file" id="webFile" accept=".pdf" onchange="resetBtn('webBtn','Save Website Data')">
+<button id="webBtn" onclick="readPDF('Website',this)">Save Website Data</button></div>
 </div>
 
 <div class="card"><h3>📞 Phone Numbers - CSV Upload</h3>
 <p>Amazon does not give phone number in invoice. Upload phone CSV or add number manually in customer list below.</p>
-<input type="file" id="csvFile" accept=".csv"><button class="gold" onclick="readCSV(this)">Add Phone Numbers</button><p id="status"></p></div>
+<input type="file" id="csvFile" accept=".csv" onchange="resetBtn('csvBtn','Add Phone Numbers')">
+<button id="csvBtn" class="gold" onclick="readCSV(this)">Add Phone Numbers</button><p id="status"></p></div>
 
 <div class="card"><h3>⭐ Regular Customers - Separate List</h3>
 <div style="overflow-x:auto"><table>
@@ -67,15 +73,15 @@ footer{background:#063d1e;color:#fff;text-align:center;padding:22px;font-weight:
 
 <div class="card"><h3>Customer List - Date Wise</h3>
 <div class="tabs"><button id="tAll" class="active" onclick="setFilter('All')">All</button><button id="tAmazon" onclick="setFilter('Amazon')">Amazon Only</button><button id="tWebsite" onclick="setFilter('Website')">Website Only</button><button id="tRegular" onclick="setFilter('Regular')">⭐ Regular Only</button></div>
-<input type="date" id="dateFilter" onchange="show()">
-<button class="gold" onclick="document.getElementById('dateFilter').value='';show()">Show All Dates</button>
+<input type="date" id="dateFilter" onchange="resetBtn('dateBtn','Show All Dates');show()">
+<button id="dateBtn" class="gold" onclick="showAllDates(this)">Show All Dates</button>
 <div style="overflow-x:auto;margin-top:12px"><table>
 <tr><th>Date</th><th>Source</th><th>Customer / City</th><th>Phone / Reminder</th><th>Product</th><th>Quantity</th><th>Duration</th><th>Amount</th><th>Finish Date</th></tr>
 <tbody id="list"></tbody></table></div></div>
 
 <div class="card"><h3>Monday Reminder & Offers</h3>
-<button class="wa" onclick="reminder()">Check Monday Reminder</button>
-<button onclick="offer()">Regular Customer Offer</button><p id="msg"></p></div>
+<button id="remindBtn" class="wa" onclick="reminder(this)">Check Monday Reminder</button>
+<button id="offerBtn" onclick="offer(this)">Regular Customer Offer</button><p id="msg"></p></div>
 </div>
 <footer>© 2026 AA PROBICS • MEWISE GUMMIES • All Rights Reserved</footer>
 
@@ -85,19 +91,19 @@ pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/p
 let customers=JSON.parse(localStorage.getItem("mewiseFinal")||"[]");
 let filter="All";
 
-function setSaved(btn,oldText){
-btn.innerText="Saved ✓";
-btn.classList.add("savedBtn");
-setTimeout(()=>{btn.innerText=oldText;btn.disabled=false;btn.classList.remove("savedBtn");},3000);
-}
+// SAME SAVED SYSTEM FOR ALL BUTTONS
+function savingBtn(btn){btn.innerText="Saving...";btn.disabled=true;}
+function setSaved(btn){btn.innerText="Saved ✓";btn.classList.add("savedBtn");btn.disabled=true;}
+function resetBtn(id,text){let b=document.getElementById(id);if(!b)return;b.innerText=text;b.disabled=false;b.classList.remove("savedBtn");}
+
 function key(c){return (c.phone||c.email||c.name||"").toLowerCase().trim();}
 function counts(){let m={};customers.forEach(c=>{let k=key(c);m[k]=(m[k]||0)+1;});return m;}
 function isRegular(c){return counts()[key(c)]>=2;}
 function qtyOf(c){return c.quantity||((c.bottles||1)*60);}
 function monthsOf(c){return qtyOf(c)/60;}
 function msgFor(c){return "Hello "+c.name+", Team MEWISE by AA Probics. Your "+c.product+" ("+qtyOf(c)+" Gummies) will finish on "+c.finish+". Reorder now and get 10% OFF. Buy 2 Get 1 FREE for regular customers.";}
-
 function setFilter(f){filter=f;document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));document.getElementById("t"+f).classList.add("active");show();}
+function showAllDates(btn){savingBtn(btn);document.getElementById('dateFilter').value='';show();setSaved(btn);}
 
 function show(){
 let d=document.getElementById("dateFilter").value;
@@ -108,40 +114,28 @@ if(d&&c.dateISO!=d)return false;
 return true;
 });
 rows.sort((a,b)=>b.dateISO.localeCompare(a.dateISO));
-
 document.getElementById("list").innerHTML=rows.map(c=>{
-let m=encodeURIComponent(msgFor(c));
-let reg=isRegular(c);
+let m=encodeURIComponent(msgFor(c));let reg=isRegular(c);
 let reminderHtml=c.phone
 ? '<span class="green">'+c.phone+'</span><br><a class="waLink" target="_blank" href="https://wa.me/91'+c.phone+'?text='+m+'">Send WhatsApp</a><br><a href="sms:+91'+c.phone+'?body='+m+'">Send SMS</a>'
 : '<span class="red">Phone Not Available</span><br><small>Add number here:</small><input placeholder="Enter 10 digit phone" onchange="addPhone(\''+c.invoice+'\',this.value)">'
 +(c.email?'<br><a class="mailLink" href="mailto:'+c.email+'?subject=MEWISE Reorder Reminder&body='+m+'">Send Email Reminder</a>':'')
-+'<br><button class="copyBtn" onclick="copyMsg(\''+c.invoice+'\')">Copy Reminder Message</button>';
-
-return `<tr class="${reg?'regular':''}">
-<td><b>${c.date}</b><br>${c.invoice}</td>
++'<br><button class="copyBtn" onclick="copyMsg(\''+c.invoice+'\',this)">Copy Reminder Message</button>';
+return `<tr class="${reg?'regular':''}"><td><b>${c.date}</b><br>${c.invoice}</td>
 <td><span class="tag ${c.source=='Amazon'?'a':'w'}">${c.source}</span>${reg?'<br><span class="tag reg">⭐ REGULAR</span>':''}</td>
-<td><b>${c.name}</b><br>${c.city} ${c.pin}<br>${c.email||''}</td>
-<td>${reminderHtml}</td>
-<td>${c.product}</td>
-<td><b>${qtyOf(c)} Gummies</b></td>
+<td><b>${c.name}</b><br>${c.city} ${c.pin}<br>${c.email||''}</td><td>${reminderHtml}</td>
+<td>${c.product}</td><td><b>${qtyOf(c)} Gummies</b></td>
 <td><b>${monthsOf(c)} Month${monthsOf(c)>1?'s':''}</b></td>
-<td>Rs. ${c.amount}</td>
-<td>${c.finish}</td></tr>`;
+<td>Rs. ${c.amount}</td><td>${c.finish}</td></tr>`;
 }).join("")||'<tr><td colspan="9">No data. Upload PDF.</td></tr>';
 
-let groups={};
-customers.forEach(c=>{let k=key(c);if(!groups[k])groups[k]=[];groups[k].push(c);});
+let groups={};customers.forEach(c=>{let k=key(c);if(!groups[k])groups[k]=[];groups[k].push(c);});
 let regs=Object.values(groups).filter(g=>g.length>=2);
 document.getElementById("regularList").innerHTML=regs.map(g=>{
-g.sort((a,b)=>a.dateISO.localeCompare(b.dateISO));
-let last=g[g.length-1];
-let totalQty=g.reduce((s,c)=>s+qtyOf(c),0);
-let m=encodeURIComponent(msgFor(last));
-return `<tr class="regular">
-<td><b>⭐ ${last.name}</b><br>${last.city} ${last.pin}<br>${last.email||''}</td>
-<td><b>${g.length} Orders</b></td>
-<td>${g.map(c=>c.date+" ("+c.source+")").join("<br>")}</td>
+g.sort((a,b)=>a.dateISO.localeCompare(b.dateISO));let last=g[g.length-1];
+let totalQty=g.reduce((s,c)=>s+qtyOf(c),0);let m=encodeURIComponent(msgFor(last));
+return `<tr class="regular"><td><b>⭐ ${last.name}</b><br>${last.city} ${last.pin}<br>${last.email||''}</td>
+<td><b>${g.length} Orders</b></td><td>${g.map(c=>c.date+" ("+c.source+")").join("<br>")}</td>
 <td>${[...new Set(g.map(c=>c.product))].join("<br>")}</td>
 <td><b>${totalQty} Gummies</b><br>${totalQty/60} Months Total</td>
 <td>${last.phone?'<span class="green">'+last.phone+'</span><br><a class="waLink" target="_blank" href="https://wa.me/91'+last.phone+'?text='+m+'">Send WhatsApp</a>':'<span class="red">Phone Not Available</span>'}</td>
@@ -161,20 +155,18 @@ function addPhone(inv,val){
 let phone=val.replace(/\D/g,"").slice(-10);
 if(phone.length!=10)return alert("Enter correct 10 digit number");
 let c=customers.find(x=>x.invoice==inv);
-if(c){customers.forEach(x=>{if(key(x)==key(c))x.phone=phone;});show();alert("Phone saved. Now WhatsApp button will come.");}
+if(c){customers.forEach(x=>{if(key(x)==key(c))x.phone=phone;});show();alert("Saved ✓ Phone saved.");}
 }
-function copyMsg(inv){
+function copyMsg(inv,btn){
 let c=customers.find(x=>x.invoice==inv);
 navigator.clipboard.writeText(msgFor(c));
-alert("Reminder message copied. Paste it in WhatsApp / SMS / Email.");
+setSaved(btn);
 }
-
 async function getText(file){
 let pdf=await pdfjsLib.getDocument(await file.arrayBuffer()).promise,full="";
 for(let p=1;p<=pdf.numPages;p++){let pg=await pdf.getPage(p);let tc=await pg.getTextContent();full+=tc.items.map(i=>i.str).join(" ")+" \n---PAGE---\n ";}
 return full;
 }
-
 function productInfo(text){
 let product="MEWISE Gummies",quantity=60;
 PRODUCTS.forEach(p=>{if(text.toLowerCase().includes(p.toLowerCase().split(" ")[0]))product=p;});
@@ -183,23 +175,18 @@ else if(/120|Pack of 2|2 month/i.test(text))quantity=120;
 else if(/60|1 month/i.test(text))quantity=60;
 return{product:product+" "+quantity,quantity,bottles:quantity/60};
 }
-
 async function readPDF(source,btn){
 let file=document.getElementById(source=="Amazon"?"amzFile":"webFile").files[0];
 if(!file)return alert("Select PDF first");
-let oldText=btn.innerText;
-btn.innerText="Saving...";
-btn.disabled=true;
+savingBtn(btn);
 try{
 let full=await getText(file);
 let parts=source=="Amazon"?full.split("Tax Invoice/Bill").filter(t=>t.includes("Invoice Number")):full.split("---PAGE---").filter(t=>t.trim().length>50);
 let added=0;
-
 parts.forEach(text=>{
 let invoice,amount,dateISO,name="Customer",city="",pin="";
 let email=(text.match(/[\w.-]+@[\w.-]+\.\w+/)||[])[0]||"";
 let phone=(text.match(/\b[6-9]\d{9}\b/)||[])[0]||"";
-
 if(source=="Amazon"){
 invoice=(text.match(/Invoice Number\s*:\s*(\S+)/)||[])[1];
 let dm=text.match(/Order Date:\s*(\d{2})\.(\d{2})\.(\d{4})/);
@@ -224,52 +211,44 @@ pin=(ship.match(/\b\d{6}\b/)||[])[0]||"";
 let cm=ship.match(/([A-Za-z ]+),\s*([A-Za-z ]+)\s*-\s*\d{6}/);
 city=cm?cm[1].trim()+", "+cm[2].trim():"";
 }
-
 if(!invoice||customers.find(c=>c.invoice==invoice&&c.source==source))return;
-let info=productInfo(text);
-let d=new Date(dateISO);
+let info=productInfo(text);let d=new Date(dateISO);
 d.setDate(d.getDate()+(info.quantity/60)*30);
-
 customers.push({source,invoice,dateISO,date:dateISO.split("-").reverse().join("-"),name,city,pin,phone,email,amount,product:info.product,quantity:info.quantity,bottles:info.bottles,finish:d.toLocaleDateString("en-GB")});
 added++;
 });
-
 show();
 document.getElementById("status").innerHTML="<b>Success:</b> "+added+" "+source+" orders saved.";
-setSaved(btn,oldText);
+setSaved(btn);
 }catch(e){
-btn.innerText=oldText;
-btn.disabled=false;
+resetBtn(btn.id,source=="Amazon"?"Save Amazon Data":"Save Website Data");
 alert("Error saving PDF. Try again.");
 }
 }
-
 async function readCSV(btn){
 let file=document.getElementById("csvFile").files[0];
 if(!file)return alert("Select CSV first");
-let oldText=btn.innerText;
-btn.innerText="Saving...";
-btn.disabled=true;
+savingBtn(btn);
 let text=await file.text(),matched=0;
 text.split("\n").forEach(line=>{
-let phone=(line.match(/\b[6-9]\d{9}\b/)||[])[0];
-if(!phone)return;
-customers.forEach(c=>{
-if(line.toLowerCase().includes(c.name.toLowerCase().split(" ")[0])){c.phone=phone;matched++;}
-});
+let phone=(line.match(/\b[6-9]\d{9}\b/)||[])[0];if(!phone)return;
+customers.forEach(c=>{if(line.toLowerCase().includes(c.name.toLowerCase().split(" ")[0])){c.phone=phone;matched++;}});
 });
 show();
 document.getElementById("status").innerHTML="<b>Success:</b> Phone added to "+matched+" customers.";
-setSaved(btn,oldText);
+setSaved(btn);
 }
-
-function reminder(){
+function reminder(btn){
+savingBtn(btn);
 let ready=customers.filter(c=>c.phone).length;
 let noPhone=customers.filter(c=>!c.phone).length;
-document.getElementById("msg").innerHTML="<b>Monday Reminder:</b> "+ready+" customers ready for WhatsApp. "+noPhone+" customers have no phone number, add number manually or send email.";
+document.getElementById("msg").innerHTML="<b>Monday Reminder:</b> "+ready+" customers ready for WhatsApp. "+noPhone+" customers have no phone number.";
+setSaved(btn);
 }
-function offer(){
+function offer(btn){
+savingBtn(btn);
 document.getElementById("msg").innerHTML="<b>Regular Customer Offer:</b> Buy 2 Get 1 FREE on MEWISE Gummies by AA Probics.";
+setSaved(btn);
 }
 show();
 </script>

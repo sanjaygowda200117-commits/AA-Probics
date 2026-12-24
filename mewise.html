@@ -1,207 +1,202 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AA Probics | MEWISE Gummies</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T20 LIVE</title>
 <style>
-*{box-sizing:border-box;font-family:Segoe UI,Arial}
-body{margin:0;background:#f7f8f3;color:#122}
-.banner{width:100%;display:block;cursor:pointer;background:#063d1e}
-.bannerBox{background:#063d1e;color:#fff;text-align:center;padding:18px}
-.wrap{max-width:1100px;margin:auto;padding:18px}
-.dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:16px}
-.dcard{background:#fff;border-radius:18px;padding:20px;box-shadow:0 6px 22px rgba(0,0,0,.08)}
-.dcard .icon{font-size:32px;background:#e8f5e9;width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center}
-.dcard b{font-size:32px;display:block;margin-top:10px}
-.dcard small{color:#087a32;font-weight:bold}
-.card{background:#fff;border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 6px 22px rgba(0,0,0,.08)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:700px){.grid{grid-template-columns:1fr}}
-input,button{width:100%;padding:13px;margin:6px 0;border-radius:10px;border:1px solid #ddd;font-size:15px}
-button{background:#0b6b32;color:#fff;border:0;font-weight:bold;cursor:pointer}
-.amazon{background:#ff9900;color:#111}.gold{background:#d4af37;color:#111}.wa{background:#25D366}
-.tabs{display:flex;gap:8px}.tabs button{background:#ddd;color:#111}.tabs button.active{background:#063d1e;color:#fff}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th{background:#063d1e;color:#fff;padding:10px;text-align:left}
-td{padding:10px;border-bottom:1px solid #eee;vertical-align:top}
-.tag{padding:3px 8px;border-radius:20px;font-weight:bold;font-size:11px}
-.a{background:#ffe0b2}.w{background:#c8e6c9}.red{color:#c00;font-weight:bold}.green{color:#087a32;font-weight:bold}
-.waLink{display:inline-block;background:#25D366;color:#fff;padding:8px 10px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:5px}
-footer{background:#063d1e;color:#fff;text-align:center;padding:22px;font-weight:bold}
+body{background:#0a1628;color:white;font-family:Arial;margin:0;padding-bottom:20px}
+header{background:#0d213f;padding:15px;display:flex;justify-content:space-between}
+.logo{font-size:24px;font-weight:900}.logo span{color:#ffd700}
+button{background:#ffd700;border:none;padding:10px 16px;border-radius:20px;font-weight:bold;cursor:pointer;margin:3px}
+.banner{background:#00c853;text-align:center;padding:8px;font-size:13px;font-weight:bold}
+.datebar{background:#ffd700;color:black;text-align:center;padding:8px;font-weight:bold}
+.card{background:#132e55;margin:12px;border-radius:12px;padding:15px}
+.points{background:#1a3a6b;margin:12px;padding:15px;border-radius:12px;text-align:center}
+.game{background:#1a2f52;margin:12px;border-radius:14px;padding:16px;text-align:center}
+.small{font-size:12px;color:#aaa}
+.score{color:#ffd700;font-weight:bold}
+input{padding:9px;border-radius:8px;border:none;width:110px}
+select{padding:9px;border-radius:8px}
+.res{color:#ffd700;font-weight:bold;margin-top:8px;min-height:20px}
+#plane{font-size:50px}
 </style>
 </head>
 <body>
 
-<img id="banner" class="banner" src="banner.jpg" alt="AA Probics MEWISE Gummies"
-onclick="document.getElementById('bannerFile').click()"
-onerror="this.style.display='none';document.getElementById('bannerHelp').style.display='block'">
-<div id="bannerHelp" class="bannerBox" style="display:none" onclick="document.getElementById('bannerFile').click()">
-<h1>AA PROBICS</h1><h2 style="color:#ffd54f">MEWISE GUMMIES</h2>
-<p>Click here and select the design image you liked. It will save in website.</p>
-</div>
-<input type="file" id="bannerFile" accept="image/*" hidden onchange="changeBanner(event)">
+<header><div class="logo">T20 <span>LIVE</span></div><div><button>Login</button></div></header>
+<div class="banner">POINTS ONLY - NO REAL MONEY</div>
+<div class="datebar">TODAY - 23 DEC 2026</div>
 
-<div class="wrap">
-<p style="color:#b8860b;font-weight:bold;letter-spacing:2px">MANAGER DASHBOARD</p>
-<h1 style="color:#063d1e;margin:4px 0">Welcome back, Manager 👋</h1>
-<p>Here's what's happening across your store today.</p>
-
-<div class="dash">
-<div class="dcard"><div class="icon">🟠</div>Amazon Orders<b id="amz">0</b><small>Today's Orders</small></div>
-<div class="dcard"><div class="icon">🛍️</div>Website Orders<b id="web">0</b><small>Today's Orders</small></div>
-<div class="dcard"><div class="icon">👥</div>Customer List<b id="total">0</b><small>Total Customers</small></div>
-<div class="dcard"><div class="icon">📅</div>Monday<b>MON</b><small>Reminder Tasks</small></div>
-<div class="dcard"><div class="icon">💬</div>WhatsApp<b id="phones">0</b><small>Customers With Phone</small></div>
-<div class="dcard"><div class="icon">🔔</div>Reminder<b id="remind">0</b><small>Upcoming Reminders</small></div>
-</div>
-
-<div class="grid">
-<div class="card">
-<h3>🟠 Amazon Orders</h3>
-<p>Upload Amazon Invoice PDF</p>
-<input type="file" id="amzFile" accept=".pdf">
-<button class="amazon" onclick="readPDF('Amazon')">Save Amazon Data</button>
-</div>
-<div class="card">
-<h3>🟢 Website Orders</h3>
-<p>Upload Website Invoice / Shipping Label PDF</p>
-<input type="file" id="webFile" accept=".pdf">
-<button onclick="readPDF('Website')">Save Website Data</button>
-</div>
+<div class="points">
+<h2>My Points: <span id="pts">5000</span></h2>
+<p class="small">Points Only - No Cash Value</p>
+<input type="number" id="addAmt" placeholder="Points">
+<button onclick="addPoints()">Manage Points - Add</button>
+<p class="small" id="hist">Last: -</p>
 </div>
 
 <div class="card">
-<h3>📞 Phone Numbers - CSV Upload</h3>
-<input type="file" id="csvFile" accept=".csv">
-<button class="gold" onclick="readCSV()">Add Phone Numbers</button>
-<p id="status"></p>
+<h3>Live Matches - 23 Dec 2026</h3>
+<p><b>Adelaide Strikers vs Sydney Thunder</b><br><span class="score">SYT 133/9</span> | <span class="score">ADS 10/0</span> - LIVE BBL</p><br>
+<p><b>Thailand vs Uzbekistan - 2nd T20I</b><br><span class="score">THA 216/5</span> | <span class="score">UZB 27/2</span> - LIVE</p><br>
+<p><b>Thailand won 1st T20I by 9 wickets</b> - UZB 75, THA 76/1</p><br>
+<p><b>NZ Women won by 5 wickets</b> - BANW 162, NZW 163/5</p>
 </div>
 
-<div class="card">
-<h3>Customer List - Date Wise</h3>
-<div class="tabs">
-<button id="tAll" class="active" onclick="setFilter('All')">All</button>
-<button id="tAmazon" onclick="setFilter('Amazon')">Amazon Only</button>
-<button id="tWebsite" onclick="setFilter('Website')">Website Only</button>
-</div>
-<input type="date" id="dateFilter" onchange="show()">
-<button class="gold" onclick="document.getElementById('dateFilter').value='';show()">Show All Dates</button>
-<div style="overflow-x:auto;margin-top:12px">
-<table>
-<tr><th>Date</th><th>Source</th><th>Customer / City</th><th>Phone / WhatsApp</th><th>Product</th><th>Amount</th><th>Finish</th></tr>
-<tbody id="list"></tbody>
-</table>
-</div>
+<h2 style="padding:0 12px">GAMES - POINTS ONLY</h2>
+
+<!-- AVIATOR -->
+<div class="game">
+<div id="plane">✈️</div>
+<h2>1. Aviator</h2>
+<p class="small">Plane hogo munche Cash Out maadi! Bet 100 Points</p>
+<p>Multiplier: <b id="mult">1.00x</b></p>
+<button onclick="startAviator()">START FLIGHT - 100 Points</button>
+<button onclick="cashOut()">CASH OUT</button>
+<div class="res" id="avRes"></div>
 </div>
 
-<div class="card">
-<h3>Monday Reminder & Offers</h3>
-<button class="wa" onclick="reminder()">Check Monday Reminder</button>
-<button onclick="offer()">Regular Customer Offer</button>
-<p id="msg"></p>
-</div>
+<!-- TEEN PATTI -->
+<div class="game">
+<div style="font-size:40px">🃏</div>
+<h2>2. Teen Patti</h2>
+<p class="small">Ninna Card vs Computer - Dodda Card Wins</p>
+<p id="tpCards">? vs ?</p>
+<button onclick="playTP()">PLAY - 100 Points</button>
+<div class="res" id="tpRes"></div>
 </div>
 
-<footer>© 2026 AA PROBICS • MEWISE GUMMIES • All Rights Reserved</footer>
+<!-- ROULETTE -->
+<div class="game">
+<div style="font-size:40px">🎡</div>
+<h2>3. Roulette</h2>
+<select id="rouPick"><option value="red">Red</option><option value="black">Black</option><option value="green">Green</option></select>
+<p id="rouOut">🎡</p>
+<button onclick="playRou()">SPIN - 100 Points</button>
+<div class="res" id="rouRes"></div>
+</div>
+
+<!-- DRAGON TIGER -->
+<div class="game">
+<div style="font-size:40px">🐉🐯</div>
+<h2>4. Dragon Tiger</h2>
+<p id="dtOut">Dragon ? vs Tiger ?</p>
+<button onclick="playDT('dragon')">DRAGON</button>
+<button onclick="playDT('tiger')">TIGER</button>
+<button onclick="playDT('tie')">TIE</button>
+<div class="res" id="dtRes"></div>
+</div>
+
+<!-- HIGH LOW -->
+<div class="game">
+<div style="font-size:40px">🔼🔽</div>
+<h2>5. High Low</h2>
+<p>Current Card: <b id="hlCur">7</b></p>
+<button onclick="playHL('high')">HIGH</button>
+<button onclick="playHL('low')">LOW</button>
+<div class="res" id="hlRes"></div>
+</div>
+
+<p class="small" style="text-align:center">T20 LIVE - Points have no cash value. No real money.</p>
 
 <script>
-const PRODUCTS=["Moringa","IBS Relief","Gut Health","Curcumin","Magnesium","Ashwagandha","All In One","Omega-3","Eye Essentials","UTI Relief"];
-let savedBanner=localStorage.getItem("aaBanner");
-if(savedBanner){let b=document.getElementById("banner");b.src=savedBanner;b.style.display="block";document.getElementById("bannerHelp").style.display="none";}
-function changeBanner(e){
-let r=new FileReader();
-r.onload=()=>{let b=document.getElementById("banner");b.src=r.result;b.style.display="block";document.getElementById("bannerHelp").style.display="none";localStorage.setItem("aaBanner",r.result);};
-r.readAsDataURL(e.target.files[0]);
+var points = 5000;
+var curCard = 7;
+var flying = false;
+var mult = 1;
+var timer = null;
+
+function show(){ document.getElementById('pts').innerText = points; }
+
+function addPoints(){
+  var v = parseInt(document.getElementById('addAmt').value);
+  if(!v){ alert('Points enter maadi'); return; }
+  points = points + v; show(); alert(v + ' Points Added!');
+}
+function take(){
+  if(points < 100){ alert('Points khali! Add maadi'); return false; }
+  points = points - 100; show(); return true;
+}
+function give(amt, game){
+  points = points + amt; show();
+  document.getElementById('hist').innerText = 'Last: ' + game + ' Win ' + amt;
 }
 
-pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-let customers=JSON.parse(localStorage.getItem("mewiseFinal")||"[]");
-let filter="All";
-function setFilter(f){filter=f;document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));document.getElementById("t"+f).classList.add("active");show();}
-function show(){
-let d=document.getElementById("dateFilter").value;
-let rows=customers.filter(c=>(filter=="All"||c.source==filter)&&(!d||c.dateISO==d));
-rows.sort((a,b)=>b.dateISO.localeCompare(a.dateISO));
-document.getElementById("list").innerHTML=rows.map(c=>{
-let m=encodeURIComponent("Hello "+c.name+", Team MEWISE by AA Probics. Your "+c.product+" will finish on "+c.finish+". Reorder now and get 10% OFF.");
-return `<tr><td><b>${c.date}</b><br>${c.invoice}</td><td><span class="tag ${c.source=='Amazon'?'a':'w'}">${c.source}</span></td>
-<td><b>${c.name}</b><br>${c.city} ${c.pin}</td>
-<td>${c.phone?'<span class="green">'+c.phone+'</span><br><a class="waLink" target="_blank" href="https://wa.me/91'+c.phone+'?text='+m+'">Send WhatsApp</a><br><a href="sms:+91'+c.phone+'?body='+m+'">Send SMS</a>':'<span class="red">Phone Not Available</span><input placeholder="Enter phone" onchange="addPhone(\''+c.invoice+'\',this.value)">'}<br>${c.email||''}</td>
-<td>${c.product}<br>${c.bottles} Bottle</td><td>Rs. ${c.amount}</td><td>${c.finish}</td></tr>`;
-}).join("")||'<tr><td colspan="7">No data. Upload PDF.</td></tr>';
-document.getElementById("total").innerText=customers.length;
-document.getElementById("amz").innerText=customers.filter(c=>c.source=="Amazon").length;
-document.getElementById("web").innerText=customers.filter(c=>c.source=="Website").length;
-document.getElementById("phones").innerText=customers.filter(c=>c.phone).length;
-document.getElementById("remind").innerText=customers.filter(c=>c.phone).length;
-localStorage.setItem("mewiseFinal",JSON.stringify(customers));
+// AVIATOR
+function startAviator(){
+  if(flying){ alert('Already Flying! Cash Out maadi'); return; }
+  if(!take()) return;
+  flying = true; mult = 1;
+  document.getElementById('avRes').innerText = 'Plane flying... Cash Out maadi!';
+  timer = setInterval(function(){
+    mult = mult + 0.1;
+    document.getElementById('mult').innerText = mult.toFixed(2) + 'x';
+    if(Math.random() < 0.08){
+      clearInterval(timer); flying = false;
+      document.getElementById('avRes').innerText = 'CRASHED at ' + mult.toFixed(2) + 'x ! You lost 100 Points';
+      document.getElementById('mult').innerText = '1.00x';
+    }
+  }, 500);
 }
-function addPhone(inv,val){let c=customers.find(x=>x.invoice==inv);if(c){c.phone=val.replace(/\D/g,"").slice(-10);show();alert("Phone saved");}}
-async function getText(file){
-let pdf=await pdfjsLib.getDocument(await file.arrayBuffer()).promise,full="";
-for(let p=1;p<=pdf.numPages;p++){let pg=await pdf.getPage(p);let tc=await pg.getTextContent();full+=tc.items.map(i=>i.str).join(" ")+" \n---PAGE---\n ";}
-return full;
+function cashOut(){
+  if(!flying){ alert('First START FLIGHT maadi'); return; }
+  clearInterval(timer); flying = false;
+  var winAmt = Math.floor(100 * mult);
+  give(winAmt, 'Aviator');
+  document.getElementById('avRes').innerText = 'CASH OUT! Win ' + winAmt + ' Points at ' + mult.toFixed(2) + 'x';
+  document.getElementById('mult').innerText = '1.00x';
 }
-function productInfo(text){
-let product="MEWISE Gummies",bottles=1;
-PRODUCTS.forEach(p=>{if(text.toLowerCase().includes(p.toLowerCase().split(" ")[0]))product=p;});
-if(/Pack of 3|180/i.test(text)){product+=" Pack of 3";bottles=3;}
-else if(/120|2 month/i.test(text)){product+=" 120";bottles=2;}
-else if(/60|1 month/i.test(text)){product+=" 60";}
-return{product,bottles};
+
+// TEEN PATTI
+function playTP(){
+  if(!take()) return;
+  var you = Math.floor(Math.random()*13)+2;
+  var comp = Math.floor(Math.random()*13)+2;
+  document.getElementById('tpCards').innerText = 'You: ' + you + ' vs Comp: ' + comp;
+  if(you > comp){ give(200,'Teen Patti'); document.getElementById('tpRes').innerText = 'YOU WIN +200 Points'; }
+  else if(you < comp){ document.getElementById('tpRes').innerText = 'You Lose -100'; }
+  else { give(100,'Teen Patti'); document.getElementById('tpRes').innerText = 'Tie! Points Returned'; }
 }
-async function readPDF(source){
-let file=document.getElementById(source=="Amazon"?"amzFile":"webFile").files[0];
-if(!file)return alert("Select PDF");
-let full=await getText(file);
-let parts=source=="Amazon"?full.split("Tax Invoice/Bill").filter(t=>t.includes("Invoice Number")):full.split("---PAGE---").filter(t=>t.trim().length>50);
-let added=0;
-parts.forEach(text=>{
-let invoice,amount,dateISO,name="Customer",city="",pin="";
-let email=(text.match(/[\w.-]+@[\w.-]+\.\w+/)||[])[0]||"";
-let phone=(text.match(/\b[6-9]\d{9}\b/)||[])[0]||"";
-if(source=="Amazon"){
-invoice=(text.match(/Invoice Number\s*:\s*(\S+)/)||[])[1];
-let dm=text.match(/Order Date:\s*(\d{2})\.(\d{2})\.(\d{4})/);
-dateISO=dm?dm[3]+"-"+dm[2]+"-"+dm[1]:new Date().toISOString().slice(0,10);
-amount=(text.match(/Invoice Value:\s*([\d,]+\.\d+)/)||[])[1]||"0";
-let ship=text.split("Shipping Address")[1]||text;
-pin=(ship.match(/\b\d{6}\b/)||[])[0]||"";
-name=((ship.split(":")[1]||"Customer").trim().split(" ").slice(0,3).join(" "));
-let m=ship.match(/([A-Z][A-Z ]+),\s*([A-Z][A-Z ]+),\s*\d{6}/);city=m?m[1].trim()+", "+m[2].trim():"";
-}else{
-invoice=(text.match(/Invoice No:\s*(\S+)/)||text.match(/#(\d{4})/)||[])[1];
-let dm=text.match(/Sale Date:\s*(\d{4}-\d{2}-\d{2})/);
-let dm2=text.match(/(\d{2})-(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)-(\d{4})/);
-if(dm)dateISO=dm[1];
-else if(dm2){let mon={Jan:"01",Feb:"02",Mar:"03",Apr:"04",May:"05",Jun:"06",Jul:"07",Aug:"08",Sep:"09",Oct:"10",Nov:"11",Dec:"12"}[dm2[2]];dateISO=dm2[3]+"-"+mon+"-"+dm2[1];}
-else dateISO=new Date().toISOString().slice(0,10);
-amount=(text.match(/Total INR\s*([\d.]+)/)||text.match(/INR\s*([\d.]+)/)||[])[1]||"0";
-let ship=text.split("SHIPPING ADDRESS")[1]||text.split("Ship to -")[1]||text;
-name=ship.trim().split(/\s{2,}/)[0].trim().slice(0,35);
-pin=(ship.match(/\b\d{6}\b/)||[])[0]||"";
-let cm=ship.match(/([A-Za-z ]+),\s*([A-Za-z ]+)\s*-\s*\d{6}/);city=cm?cm[1].trim()+", "+cm[2].trim():"";
+
+// ROULETTE
+function playRou(){
+  if(!take()) return;
+  var pick = document.getElementById('rouPick').value;
+  var r = Math.random();
+  var res = r < 0.45 ? 'red' : r < 0.90 ? 'black' : 'green';
+  document.getElementById('rouOut').innerText = 'Result: ' + res;
+  if(pick == res){
+    var w = res == 'green' ? 500 : 200;
+    give(w,'Roulette'); document.getElementById('rouRes').innerText = 'WIN +' + w + ' Points';
+  } else { document.getElementById('rouRes').innerText = 'Lose -100, Result: ' + res; }
 }
-if(!invoice||customers.find(c=>c.invoice==invoice&&c.source==source))return;
-let info=productInfo(text);let d=new Date(dateISO);d.setDate(d.getDate()+info.bottles*30);
-customers.push({source,invoice,dateISO,date:dateISO.split("-").reverse().join("-"),name,city,pin,phone,email,amount,product:info.product,bottles:info.bottles,finish:d.toLocaleDateString("en-GB")});
-added++;
-});
-show();document.getElementById("status").innerHTML="<b>Success:</b> "+added+" "+source+" orders saved.";
+
+// DRAGON TIGER
+function playDT(pick){
+  if(!take()) return;
+  var d = Math.floor(Math.random()*13)+2;
+  var t = Math.floor(Math.random()*13)+2;
+  document.getElementById('dtOut').innerText = 'Dragon ' + d + ' vs Tiger ' + t;
+  var winner = d > t ? 'dragon' : t > d ? 'tiger' : 'tie';
+  if(pick == winner){
+    var w = winner == 'tie' ? 800 : 200;
+    give(w,'Dragon Tiger'); document.getElementById('dtRes').innerText = 'WIN +' + w + ' Points, Winner: ' + winner;
+  } else { document.getElementById('dtRes').innerText = 'Lose, Winner: ' + winner; }
 }
-async function readCSV(){
-let file=document.getElementById("csvFile").files[0];if(!file)return alert("Select CSV");
-let text=await file.text(),matched=0;
-text.split("\n").forEach(line=>{
-let phone=(line.match(/\b[6-9]\d{9}\b/)||[])[0];if(!phone)return;
-customers.forEach(c=>{if(line.toLowerCase().includes(c.name.toLowerCase().split(" ")[0])){c.phone=phone;matched++;}});
-});
-show();document.getElementById("status").innerHTML="<b>Success:</b> Phone added to "+matched+" customers.";
+
+// HIGH LOW
+function playHL(guess){
+  if(!take()) return;
+  var next = Math.floor(Math.random()*13)+1;
+  var actual = next > 7 ? 'high' : next < 7 ? 'low' : 'seven';
+  var msg = 'Old: ' + curCard + ' Next: ' + next + ' ';
+  if(guess == actual){ give(200,'High Low'); document.getElementById('hlRes').innerText = msg + 'WIN +200'; }
+  else if(next == 7){ give(100,'High Low'); document.getElementById('hlRes').innerText = msg + 'Tie, Points Returned'; }
+  else { document.getElementById('hlRes').innerText = msg + 'Lose -100'; }
+  curCard = next;
+  document.getElementById('hlCur').innerText = curCard;
 }
-function reminder(){document.getElementById("msg").innerHTML="<b>Monday Reminder:</b> "+customers.filter(c=>c.phone).length+" customers ready for WhatsApp.";}
-function offer(){document.getElementById("msg").innerHTML="<b>Regular Offer:</b> Buy 2 Get 1 FREE on MEWISE Gummies by AA Probics.";}
-show();
 </script>
 </body>
 </html>

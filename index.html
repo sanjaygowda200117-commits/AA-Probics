@@ -19,7 +19,9 @@ body{margin:0;background:#f7f8f3;color:#122}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:700px){.grid{grid-template-columns:1fr}}
 input,button{width:100%;padding:13px;margin:6px 0;border-radius:10px;border:1px solid #ddd;font-size:15px}
 button{background:#0b6b32;color:#fff;border:0;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.85;cursor:wait}
 .amazon{background:#ff9900;color:#111}.gold{background:#d4af37;color:#111}.wa{background:#25D366}
+.savedBtn{background:#25D366!important;color:#fff!important}
 .tabs{display:flex;gap:8px}.tabs button{background:#ddd;color:#111}.tabs button.active{background:#063d1e;color:#fff}
 table{width:100%;border-collapse:collapse;font-size:13px}
 th{background:#063d1e;color:#fff;padding:10px;text-align:left}
@@ -50,13 +52,13 @@ footer{background:#063d1e;color:#fff;text-align:center;padding:22px;font-weight:
 </div>
 
 <div class="grid">
-<div class="card"><h3>🟠 Amazon Orders</h3><p>Upload Amazon Invoice PDF</p><input type="file" id="amzFile" accept=".pdf"><button class="amazon" onclick="readPDF('Amazon')">Save Amazon Data</button></div>
-<div class="card"><h3>🟢 Website Orders</h3><p>Upload Website Invoice / Shipping Label PDF</p><input type="file" id="webFile" accept=".pdf"><button onclick="readPDF('Website')">Save Website Data</button></div>
+<div class="card"><h3>🟠 Amazon Orders</h3><p>Upload Amazon Invoice PDF</p><input type="file" id="amzFile" accept=".pdf"><button class="amazon" onclick="readPDF('Amazon',this)">Save Amazon Data</button></div>
+<div class="card"><h3>🟢 Website Orders</h3><p>Upload Website Invoice / Shipping Label PDF</p><input type="file" id="webFile" accept=".pdf"><button onclick="readPDF('Website',this)">Save Website Data</button></div>
 </div>
 
 <div class="card"><h3>📞 Phone Numbers - CSV Upload</h3>
 <p>Amazon does not give phone number in invoice. Upload phone CSV or add number manually in customer list below.</p>
-<input type="file" id="csvFile" accept=".csv"><button class="gold" onclick="readCSV()">Add Phone Numbers</button><p id="status"></p></div>
+<input type="file" id="csvFile" accept=".csv"><button class="gold" onclick="readCSV(this)">Add Phone Numbers</button><p id="status"></p></div>
 
 <div class="card"><h3>⭐ Regular Customers - Separate List</h3>
 <div style="overflow-x:auto"><table>
@@ -83,6 +85,11 @@ pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/p
 let customers=JSON.parse(localStorage.getItem("mewiseFinal")||"[]");
 let filter="All";
 
+function setSaved(btn,oldText){
+btn.innerText="Saved ✓";
+btn.classList.add("savedBtn");
+setTimeout(()=>{btn.innerText=oldText;btn.disabled=false;btn.classList.remove("savedBtn");},3000);
+}
 function key(c){return (c.phone||c.email||c.name||"").toLowerCase().trim();}
 function counts(){let m={};customers.forEach(c=>{let k=key(c);m[k]=(m[k]||0)+1;});return m;}
 function isRegular(c){return counts()[key(c)]>=2;}
@@ -123,7 +130,6 @@ return `<tr class="${reg?'regular':''}">
 <td>${c.finish}</td></tr>`;
 }).join("")||'<tr><td colspan="9">No data. Upload PDF.</td></tr>';
 
-// Regular separate list
 let groups={};
 customers.forEach(c=>{let k=key(c);if(!groups[k])groups[k]=[];groups[k].push(c);});
 let regs=Object.values(groups).filter(g=>g.length>=2);
@@ -178,9 +184,13 @@ else if(/60|1 month/i.test(text))quantity=60;
 return{product:product+" "+quantity,quantity,bottles:quantity/60};
 }
 
-async function readPDF(source){
+async function readPDF(source,btn){
 let file=document.getElementById(source=="Amazon"?"amzFile":"webFile").files[0];
-if(!file)return alert("Select PDF");
+if(!file)return alert("Select PDF first");
+let oldText=btn.innerText;
+btn.innerText="Saving...";
+btn.disabled=true;
+try{
 let full=await getText(file);
 let parts=source=="Amazon"?full.split("Tax Invoice/Bill").filter(t=>t.includes("Invoice Number")):full.split("---PAGE---").filter(t=>t.trim().length>50);
 let added=0;
@@ -226,11 +236,20 @@ added++;
 
 show();
 document.getElementById("status").innerHTML="<b>Success:</b> "+added+" "+source+" orders saved.";
+setSaved(btn,oldText);
+}catch(e){
+btn.innerText=oldText;
+btn.disabled=false;
+alert("Error saving PDF. Try again.");
+}
 }
 
-async function readCSV(){
+async function readCSV(btn){
 let file=document.getElementById("csvFile").files[0];
-if(!file)return alert("Select CSV");
+if(!file)return alert("Select CSV first");
+let oldText=btn.innerText;
+btn.innerText="Saving...";
+btn.disabled=true;
 let text=await file.text(),matched=0;
 text.split("\n").forEach(line=>{
 let phone=(line.match(/\b[6-9]\d{9}\b/)||[])[0];
@@ -241,6 +260,7 @@ if(line.toLowerCase().includes(c.name.toLowerCase().split(" ")[0])){c.phone=phon
 });
 show();
 document.getElementById("status").innerHTML="<b>Success:</b> Phone added to "+matched+" customers.";
+setSaved(btn,oldText);
 }
 
 function reminder(){

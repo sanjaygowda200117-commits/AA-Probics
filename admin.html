@@ -1,230 +1,404 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AA Probics Admin</title>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AA Probics Dashboard</title>
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#071f16;color:#fff}
-header{border-bottom:3px solid #d4af37}
-.wrap{max-width:1250px;margin:auto;padding:20px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin:20px 0}
-.card{background:#0e4630;border:1px solid #d4af37;border-radius:15px;padding:20px}
-.card b{font-size:32px;color:#f5d76e}
-.box{background:#fff;color:#111;border-radius:18px;padding:22px;margin:20px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-input,select,textarea{width:100%;padding:13px;border:1px solid #ccc;border-radius:10px}
-td select{padding:8px;font-weight:bold}
-.pending{background:#fff3cd}.delivered{background:#d1e7dd}
-button{background:#0b6b43;color:#fff;border:0;padding:11px 16px;border-radius:10px;cursor:pointer;font-weight:bold;margin:2px}
-.gold{background:#d4af37;color:#111}.red{background:#c0392b}.wa{background:#25D366}
-#backupAlert{display:none;background:#fff3cd;color:#664d03;padding:16px;border-radius:14px;margin:15px 0;font-weight:bold}
-table{width:100%;border-collapse:collapse;margin-top:15px}
-th,td{padding:11px;border-bottom:1px solid #ddd;text-align:left;vertical-align:top}
-th{background:#0b3d2a;color:#fff}
-.regularRow{background:#fff3cd!important;font-weight:bold}
-.badge{background:#d4af37;color:#111;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:bold;white-space:nowrap}
-#loginBox{max-width:420px;margin:60px auto}
-#app{display:none}
-</style>
-</head>
-<body>
-<header style="padding:0"><img src="bannerr.jpg.jpeg" alt="AA Probics" style="width:100%;display:block;max-height:420px;object-fit:cover"></header>
+*{box-sizing:border-box;font-family:Inter,Arial,sans-serif}
+body{margin:0;background:#f7f8f7;color:#111827}
+button{background:#0b7a4b;color:#fff;border:0;padding:10px 14px;border-radius:9px;cursor:pointer;font-weight:600;margin:2px}
+.gold{background:#f2c94c;color:#111}.red{background:#e5484d}.wa{background:#25D366}.light{background:#eef2f0;color:#111}
+input,select,textarea{width:100%;padding:12px;border:1px solid #dfe3e0;border-radius:10px;background:#fff}
+#loginBox{max-width:430px;margin:30px auto;background:#fff;padding:24px;border-radius:18px;box-shadow:0 10px 30px #0002}
+#loginBox img{width:100%;border-radius:14px;margin-bottom:15px}
+#app{display:none}.layout{display:flex;min-height:100vh}
+.sidebar{width:240px;background:#fff;border-right:1px solid #e5e8e6;padding:18px;position:fixed;top:0;bottom:0;overflow:auto}
+.sidebar img{width:100%;border-radius:12px}
+.logo{font-size:21px;font-weight:800;margin-top:10px}.sub{color:#6b7280;font-size:13px;margin-bottom:16px}
+.menu button{display:block;width:100%;text-align:left;background:transparent;color:#374151;padding:12px;margin:3px 0}
+.menu button:hover,.menu button.active{background:#e9f6ef;color:#0b7a4b}
+.main{margin-left:240px;width:calc(100% - 240px);padding:20px 26px}
+.top{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #e5e8e6;border-radius:14px;padding:12px;margin-bottom:20px}
+.top input{flex:1;border:0;background:#f3f4f3}
+h1{font-size:30px;margin:4px 0}.muted{color:#6b7280}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:16px 0}
+.card,.box{background:#fff;border:1px solid #e5e8e6;border-radius:16px;padding:18px;box-shadow:0 2px 8px #00000008}
+.card b{font-size:28px}.up{color:#0b7a4b;font-weight:bold}.down{color:#e5484d;font-weight:bold}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.box{margin:16px 0;overflow:auto}
+table{width:100%;border-collapse:collapse;margin-top:12px;min-width:720px}
+th,td{padding:11px;border-bottom:1px solid #edf0ee;text-align:left;vertical-align:top}
+th{color:#6b7280;font-size:13px}
+.section{display:none}.section.active{display:block}
+.badge{background:#fef3c7;color:#92400e;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:bold;white-space:nowrap}
+.regularRow{background:#fffbeb}
+.barRow{display:flex;align-items:center;gap:10px;margin:11px 0}
+.bar{height:22px;background:#0b7a4b;border-radius:6px;min-width:4px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #edf0ee}
+.avatar{width:38px;height:38px;border-radius:50%;background:#dff3e8;color:#0b7a4b;display:inline-flex;align-items:center;justify-content:center;font-weight:bold;margin-right:9px}
+@media(max-width:850px){
+.sidebar{width:74px;padding:10px}.sidebar img,.logo,.sub,.menu span{display:none}
+.main{margin-left:74px;width:calc(100% - 74px);padding:12px}
+.menu button{text-align:center;font-size:20px}.grid2{grid-template-columns:1fr}
+}
+</style></head><body>
 
-<div class="box" id="loginBox">
-<h2>Admin Login</h2>
+<div id="loginBox">
+<img src="bannerr.jpg.jpeg" alt="AA Probics"><h2>Admin Login</h2>
 <input id="loginEmail" type="email" placeholder="Email"><br><br>
 <input id="loginPass" type="password" placeholder="Password"><br><br>
 <button class="gold" id="loginBtn" style="width:100%">Login</button>
-<p id="loginMsg" style="color:#c0392b"></p>
+<p id="loginMsg" style="color:#e5484d"></p></div>
+
+<div id="app"><div class="layout">
+<aside class="sidebar">
+<img src="bannerr.jpg.jpeg" alt="AA Probics">
+<div class="logo">AA Probics</div><div class="sub">Business Dashboard</div>
+<div class="menu">
+<button class="active" onclick="openSection('home',this)">🏠 <span>Home</span></button>
+<button onclick="openSection('customers',this)">👥 <span>Customers / Leads</span></button>
+<button onclick="openSection('regular',this)">⭐ <span>Regular Customers</span></button>
+<button onclick="openSection('billing',this)">🧾 <span>Billing / Invoices</span></button>
+<button onclick="openSection('products',this)">📦 <span>Products & Stock</span></button>
+<button onclick="openSection('tasks',this)">✅ <span>Tasks</span></button>
+<button onclick="openSection('reports',this)">📊 <span>Reports</span></button>
+<button onclick="openSection('whatsapp',this)">💬 <span>WhatsApp</span></button>
+<button onclick="openSection('settings',this)">⚙️ <span>Settings</span></button>
+<button onclick="auth.signOut()">🚪 <span>Logout</span></button>
+</div></aside>
+
+<main class="main">
+<div class="top">
+<input id="topSearch" placeholder="🔍 Search customers, mobile, address...">
+<button class="gold" onclick="openSection('customers')">+ Add Customer</button>
+<button class="light" onclick="downloadBackup()">Backup</button>
 </div>
 
-<div class="wrap" id="app">
-<button class="red" id="logoutBtn" style="float:right">Logout</button>
-<div style="clear:both"></div>
-<div id="backupAlert">⚠️ Weekly backup reminder!
-<button class="gold" onclick="downloadBackup()">Download Backup</button></div>
+<section id="home" class="section active">
+<h1>Good day, Sanjay 👋</h1>
+<p class="muted">Here's what's happening at AA Probics today.</p>
 
+<div class="box"><h3>Today vs Yesterday</h3>
 <div class="cards">
-<div class="card">Total Orders<br><b id="totalCount">0</b></div>
-<div class="card">Regular Customers<br><b id="regularCount">0</b></div>
-<div class="card">Pending<br><b id="pendingCount">0</b></div>
-<div class="card">Delivered<br><b id="deliveredCount">0</b></div>
-<div class="card">Last Backup<br><b id="lastBackup" style="font-size:18px">-</b></div>
+<div class="card">New Leads<br><b id="todayLeads">0</b><div id="todayLeadsDiff"></div></div>
+<div class="card">Orders Delivered<br><b id="todayDelivered">0</b><div id="todayDeliveredDiff"></div></div>
+<div class="card">Follow-ups Due<br><b id="followDue">0</b><div class="muted">Pending tasks</div></div>
+<div class="card">Open Orders<br><b id="openOrders">0</b><div class="muted">Pending delivery</div></div>
+</div></div>
+
+<div class="grid2">
+<div class="box"><h3>Today's Tasks</h3><div id="todayTasks"></div>
+<button onclick="openSection('tasks')">View All Tasks</button></div>
+<div class="box"><h3>Pipeline</h3><div id="pipeline"></div></div>
 </div>
 
-<div class="box">
-<h2>Add Customer</h2>
+<div class="box"><h3>Performance</h3>
+<div class="cards">
+<div class="card">Revenue Won<br><b id="perfRevenue">₹0</b></div>
+<div class="card">Deals Won<br><b id="perfDeals">0</b></div>
+<div class="card">New Leads<br><b id="perfLeads">0</b></div>
+<div class="card">Leads in Progress<br><b id="perfProgress">0</b></div>
+<div class="card">Conversion Rate<br><b id="perfConversion">0%</b></div>
+<div class="card">Activities Logged<br><b id="perfActivities">0</b></div>
+</div></div>
+
+<div class="grid2">
+<div class="box"><h3>Lead Sources</h3><div id="leadSources"></div></div>
+<div class="box"><h3>Recent Activity</h3><div id="recentActivity"></div></div>
+</div>
+
+<div class="box"><h3>Recent Leads</h3><div id="recentLeads"></div></div>
+</section>
+
+<section id="customers" class="section">
+<h1>Customers / Leads</h1>
+<div class="box"><h3>Add Customer</h3>
 <div class="grid">
 <input id="custName" placeholder="Customer Name">
-<input id="custMobile" placeholder="Mobile Number" type="tel">
+<input id="custMobile" placeholder="Mobile Number">
 <input id="custProduct" placeholder="Product Name">
-<input id="custQty" placeholder="Quantity" type="number">
+<input id="custQty" type="number" placeholder="Quantity">
 <select id="custStatus"><option>Pending</option><option>Delivered</option></select>
+<select id="custSource"><option>WhatsApp</option><option>Website</option><option>Phone Call</option><option>Walk-in</option><option>Referral</option><option>Other</option></select>
 <input id="custDate" type="date">
-</div><br>
-<textarea id="custAddress" placeholder="Full Customer Address"></textarea><br><br>
-<button class="gold" id="saveBtn" type="button">Save Customer</button>
-<button onclick="downloadBackup()">Download Weekly Backup</button>
-</div>
+</div><br><textarea id="custAddress" placeholder="Full Address"></textarea><br><br>
+<button class="gold" id="saveBtn">Save Customer</button></div>
 
-<div class="box" style="border:3px solid #d4af37">
-<h2>⭐ Regular Customers List</h2>
-<p>Customers who ordered 2 or more times</p>
-<button class="gold" onclick="downloadRegular()">Download Regular Customers File</button>
-<div style="overflow:auto"><table>
-<thead><tr><th>Name</th><th>Mobile</th><th>Address</th><th>Total Orders</th><th>Total Quantity</th><th>Last Product</th><th>Action</th></tr></thead>
-<tbody id="regularList"></tbody>
-</table></div>
-</div>
+<div class="box"><h3>All Customers</h3>
+<table><thead><tr><th>Name</th><th>Mobile</th><th>Address</th><th>Product</th><th>Qty</th><th>Source</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+<tbody id="customerList"></tbody></table></div>
+</section>
 
-<div class="box">
-<h2>All Customers List</h2>
-<input id="searchBox" placeholder="Search name, mobile or address...">
-<div style="overflow:auto"><table>
-<thead><tr><th>Name</th><th>Mobile</th><th>Address</th><th>Product</th><th>Qty</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
-<tbody id="customerList"></tbody>
-</table></div>
+<section id="regular" class="section">
+<h1>Regular Customers ⭐</h1>
+<div class="box"><button class="gold" onclick="downloadRegular()">Download Regular File</button>
+<table><thead><tr><th>Name</th><th>Mobile</th><th>Address</th><th>Orders</th><th>Total Qty</th><th>Last Product</th><th>Action</th></tr></thead>
+<tbody id="regularList"></tbody></table></div>
+</section>
+
+<section id="billing" class="section">
+<h1>Billing / Invoices</h1>
+<div class="box"><h3>Create Invoice</h3><div class="grid">
+<input id="invName" placeholder="Customer Name"><input id="invMobile" placeholder="Mobile">
+<input id="invProduct" placeholder="Product"><input id="invQty" type="number" placeholder="Quantity">
+<input id="invAmount" type="number" placeholder="Amount ₹">
+<select id="invStatus"><option>Unpaid</option><option>Paid</option></select>
+<input id="invDate" type="date"></div><br>
+<button class="gold" onclick="saveInvoice()">Save Invoice</button>
+<button class="light" onclick="downloadInvoices()">Download File</button></div>
+<div class="box"><h3>Invoices</h3>
+<table><thead><tr><th>Customer</th><th>Mobile</th><th>Product</th><th>Qty</th><th>Amount</th><th>Date</th><th>Payment</th><th>Action</th></tr></thead>
+<tbody id="invoiceList"></tbody></table></div>
+</section>
+
+<section id="products" class="section">
+<h1>Products & Stock</h1>
+<div class="box"><h3>Add Product</h3><div class="grid">
+<input id="prodName" placeholder="Product Name">
+<input id="prodPrice" type="number" placeholder="Price ₹">
+<input id="prodStock" type="number" placeholder="Stock Quantity"></div><br>
+<button class="gold" onclick="saveProduct()">Save Product</button></div>
+<div class="box"><table><thead><tr><th>Product</th><th>Price</th><th>Stock</th><th>Action</th></tr></thead>
+<tbody id="productList"></tbody></table></div>
+</section>
+
+<section id="tasks" class="section">
+<h1>Tasks</h1>
+<div class="box"><h3>Add Task</h3><div class="grid">
+<input id="taskTitle" placeholder="Task, example: Call customer">
+<input id="taskDate" type="date">
+<select id="taskStatus"><option>Pending</option><option>Done</option></select></div><br>
+<button class="gold" onclick="saveTask()">Save Task</button></div>
+<div class="box"><table><thead><tr><th>Task</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+<tbody id="taskList"></tbody></table></div>
+</section>
+
+<section id="reports" class="section">
+<h1>Reports</h1>
+<div class="cards">
+<div class="card">Orders<br><b id="repOrders">0</b></div>
+<div class="card">Regular<br><b id="repRegular">0</b></div>
+<div class="card">Revenue<br><b id="repRevenue">₹0</b></div>
+<div class="card">Unpaid<br><b id="repUnpaid">₹0</b></div>
+<div class="card">Products<br><b id="repProducts">0</b></div>
+<div class="card">Stock<br><b id="repStock">0</b></div>
 </div>
-</div>
+<div class="box"><h3>Order Status</h3><div id="reportBars"></div></div>
+</section>
+
+<section id="whatsapp" class="section">
+<h1>WhatsApp</h1>
+<div class="box"><div class="grid">
+<input id="waMobile" placeholder="Mobile Number">
+<input id="waName" placeholder="Customer Name"></div><br>
+<textarea id="waMsg" rows="5">Hello 🙏 Thank you for contacting AA Probics. Please let us know how we can help you.</textarea><br><br>
+<button class="wa" onclick="sendCustomWhatsApp()">Open WhatsApp</button></div>
+</section>
+
+<section id="settings" class="section">
+<h1>Settings</h1>
+<div class="box"><p>Last Backup: <b id="lastBackup">Never</b></p>
+<button class="gold" onclick="downloadBackup()">Download Customers</button>
+<button class="light" onclick="downloadRegular()">Download Regular</button>
+<button class="light" onclick="downloadInvoices()">Download Invoices</button></div>
+</section>
+
+</main></div></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 firebase.initializeApp({
-  apiKey: "AIzaSyCKAKTuKHi5nT6xRKSdMDw7nNlJ_2MOXsM",
-  authDomain: "aa-probics.firebaseapp.com",
-  projectId: "aa-probics",
-  storageBucket: "aa-probics.firebasestorage.app",
-  messagingSenderId: "217175609655",
-  appId: "1:217175609655:web:25542fd669d9ca7f9c4ab2"
-});
-const auth=firebase.auth(), db=firebase.firestore();
-const $=id=>document.getElementById(id);
-let customers=[], regularCustomers=[], unsub=null;
-const REGULAR_LIMIT=2;
+apiKey:"AIzaSyCKAKTuKHi5nT6xRKSdMDw7nNlJ_2MOXsM",
+authDomain:"aa-probics.firebaseapp.com",projectId:"aa-probics",
+storageBucket:"aa-probics.firebasestorage.app",
+messagingSenderId:"217175609655",
+appId:"1:217175609655:web:25542fd669d9ca7f9c4ab2"});
+const auth=firebase.auth(),db=firebase.firestore(),$=id=>document.getElementById(id);
+let customers=[],regularCustomers=[],invoices=[],products=[],tasks=[],listeners=[];
 
-$("loginBtn").onclick=()=>{
-  $("loginMsg").innerText="Logging in...";
-  auth.signInWithEmailAndPassword($("loginEmail").value.trim(),$("loginPass").value)
-  .catch(e=>$("loginMsg").innerText="Wrong email or password");
-};
-$("logoutBtn").onclick=()=>auth.signOut();
+function openSection(id,btn){
+document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+$(id).classList.add("active");
+document.querySelectorAll(".menu button").forEach(b=>b.classList.remove("active"));
+if(btn)btn.classList.add("active");window.scrollTo(0,0);
+}
+$("loginBtn").onclick=()=>{ $("loginMsg").innerText="Logging in...";
+auth.signInWithEmailAndPassword($("loginEmail").value.trim(),$("loginPass").value)
+.catch(()=>$("loginMsg").innerText="Wrong email or password"); };
 
 auth.onAuthStateChanged(user=>{
-  if(user){
-    $("loginBox").style.display="none";$("app").style.display="block";
-    unsub=db.collection("customers").orderBy("createdAt","desc")
-      .onSnapshot(s=>{customers=s.docs.map(d=>({id:d.id,...d.data()}));show();},
-      e=>alert("Database error: "+e.message));
-  }else{
-    if(unsub)unsub();
-    $("loginBox").style.display="block";$("app").style.display="none";
-  }
+listeners.forEach(u=>u());listeners=[];
+if(!user){$("loginBox").style.display="block";$("app").style.display="none";return;}
+$("loginBox").style.display="none";$("app").style.display="block";
+listen("customers",v=>{customers=v;show();});
+listen("invoices",v=>{invoices=v;show();});
+listen("products",v=>{products=v;show();});
+listen("tasks",v=>{tasks=v;show();});
 });
+function listen(name,fn){listeners.push(db.collection(name).orderBy("createdAt","desc")
+.onSnapshot(s=>fn(s.docs.map(d=>({id:d.id,...d.data()}))),e=>alert(name+" error: "+e.message)));}
+function stamp(){return firebase.firestore.FieldValue.serverTimestamp();}
 
 $("saveBtn").onclick=async()=>{
-  let c={name:$("custName").value.trim(),mobile:$("custMobile").value.trim(),
-  product:$("custProduct").value.trim(),qty:$("custQty").value,
-  status:$("custStatus").value,date:$("custDate").value,
-  address:$("custAddress").value.trim(),
-  createdAt:firebase.firestore.FieldValue.serverTimestamp()};
-  if(!c.name||!c.mobile){alert("Name and Mobile Number are required");return;}
-  try{
-    await db.collection("customers").add(c);
-    ["custName","custMobile","custProduct","custQty","custDate","custAddress"].forEach(id=>$(id).value="");
-    alert("Customer Saved");
-  }catch(e){alert("Save failed: "+e.message);}
-};
+let c={name:$("custName").value.trim(),mobile:$("custMobile").value.trim(),
+product:$("custProduct").value.trim(),qty:$("custQty").value,status:$("custStatus").value,
+source:$("custSource").value,date:$("custDate").value||new Date().toISOString().slice(0,10),
+address:$("custAddress").value.trim(),createdAt:stamp()};
+if(!c.name||!c.mobile)return alert("Name and Mobile Number are required");
+try{await db.collection("customers").add(c);
+["custName","custMobile","custProduct","custQty","custDate","custAddress"].forEach(id=>$(id).value="");
+alert("Customer Saved");}catch(e){alert("Save failed: "+e.message);}};
 
-async function updateStatus(id,status){
-  try{
-    await db.collection("customers").doc(id).update({status:status});
-    alert("Status Updated: "+status);
-  }catch(e){alert("Status update failed: "+e.message);}
-}
+async function saveInvoice(){
+let c={name:$("invName").value.trim(),mobile:$("invMobile").value.trim(),product:$("invProduct").value.trim(),
+qty:$("invQty").value,amount:Number($("invAmount").value||0),status:$("invStatus").value,
+date:$("invDate").value||new Date().toISOString().slice(0,10),createdAt:stamp()};
+if(!c.name||!c.amount)return alert("Customer Name and Amount are required");
+try{await db.collection("invoices").add(c);alert("Invoice Saved");}
+catch(e){alert("Save failed: "+e.message);}}
+async function saveProduct(){
+let c={name:$("prodName").value.trim(),price:Number($("prodPrice").value||0),
+stock:Number($("prodStock").value||0),createdAt:stamp()};
+if(!c.name)return alert("Product Name is required");
+try{await db.collection("products").add(c);alert("Product Saved");}
+catch(e){alert("Save failed: "+e.message);}}
+async function saveTask(){
+let c={title:$("taskTitle").value.trim(),date:$("taskDate").value||new Date().toISOString().slice(0,10),
+status:$("taskStatus").value,createdAt:stamp()};
+if(!c.title)return alert("Task is required");
+try{await db.collection("tasks").add(c);$("taskTitle").value="";alert("Task Saved");}
+catch(e){alert("Save failed: "+e.message);}}
+async function updateField(col,id,field,value){
+try{await db.collection(col).doc(id).update({[field]:value});}
+catch(e){alert("Update failed: "+e.message);}}
+async function deleteItem(col,id){
+if(confirm("Delete this item?")){
+try{await db.collection(col).doc(id).delete();}
+catch(e){alert("Delete failed: "+e.message);}}}
 
-$("searchBox").addEventListener("input",show);
+$("topSearch").addEventListener("input",()=>{openSection("customers");show();});
 function esc(s){return String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));}
-function cleanMobile(m){m=String(m||"").replace(/\D/g,"");if(m.length==10)m="91"+m;return m;}
-function reminderText(c){return "Hello "+c.name+" 🙏\nReminder from AA Probics.\nYour order: "+c.product+" ("+c.qty+")\nStatus: "+c.status+"\nPlease reply for any help. Thank you!";}
-function sendSMS(i){location.href="sms:"+customers[i].mobile+"?&body="+encodeURIComponent(reminderText(customers[i]));}
+function cleanMobile(m){m=String(m||"").replace(/\D/g,"");return m.length==10?"91"+m:m;}
+function reminderText(c){return "Hello "+c.name+" 🙏\nReminder from AA Probics.\nYour order: "+c.product+" ("+c.qty+")\nStatus: "+c.status+"\nThank you!";}
 function sendWhatsApp(i){window.open("https://wa.me/"+cleanMobile(customers[i].mobile)+"?text="+encodeURIComponent(reminderText(customers[i])),"_blank");}
-function regularWhatsApp(i){
-  let c=regularCustomers[i];
-  let msg="Hello "+c.name+" 🙏\nThank you for being a regular customer of AA Probics ⭐\nPlease let us know if you need anything.";
-  window.open("https://wa.me/"+cleanMobile(c.mobile)+"?text="+encodeURIComponent(msg),"_blank");
-}
-async function delCustomer(i){
-  if(confirm("Delete this customer?")){
-    try{await db.collection("customers").doc(customers[i].id).delete();}
-    catch(e){alert("Delete failed: "+e.message);}
-  }
-}
-function makeCSV(rows,filename){
-  let a=document.createElement("a");
-  a.href=URL.createObjectURL(new Blob([rows],{type:"text/csv"}));
-  a.download=filename;a.click();
-}
+function sendSMS(i){location.href="sms:"+customers[i].mobile+"?&body="+encodeURIComponent(reminderText(customers[i]));}
+function regularWhatsApp(i){let c=regularCustomers[i];
+window.open("https://wa.me/"+cleanMobile(c.mobile)+"?text="+encodeURIComponent("Hello "+c.name+" 🙏\nThank you for being a regular customer of AA Probics ⭐"),"_blank");}
+function sendCustomWhatsApp(){
+let msg=$("waMsg").value.replace("Hello","Hello "+$("waName").value);
+window.open("https://wa.me/"+cleanMobile($("waMobile").value)+"?text="+encodeURIComponent(msg),"_blank");}
+
+function csvFile(text,name){let a=document.createElement("a");
+a.href=URL.createObjectURL(new Blob([text],{type:"text/csv"}));a.download=name;a.click();}
 function downloadBackup(){
-  if(!customers.length){alert("No customers found");return;}
-  let csv="Name,Mobile,Address,Product,Quantity,Status,Date\n";
-  customers.forEach(c=>{csv+=[c.name,c.mobile,'"'+(c.address||"").replace(/"/g,'""')+'"',c.product,c.qty,c.status,c.date].join(",")+"\n";});
-  makeCSV(csv,"AA-Probics-Customers-"+new Date().toISOString().slice(0,10)+".csv");
-  localStorage.setItem("aaLastBackup",Date.now());checkBackup();alert("Backup Saved");
-}
+if(!customers.length)return alert("No customers found");
+let csv="Name,Mobile,Address,Product,Quantity,Source,Status,Date\n";
+customers.forEach(c=>csv+=[c.name,c.mobile,'"'+(c.address||"").replace(/"/g,'""')+'"',c.product,c.qty,c.source||"",c.status,c.date].join(",")+"\n");
+csvFile(csv,"AA-Probics-Customers.csv");
+localStorage.setItem("aaLastBackup",Date.now());checkBackup();alert("Backup Saved");}
 function downloadRegular(){
-  if(!regularCustomers.length){alert("No regular customers found");return;}
-  let csv="Name,Mobile,Address,Total Orders,Total Quantity,Last Product\n";
-  regularCustomers.forEach(c=>{csv+=[c.name,c.mobile,'"'+(c.address||"").replace(/"/g,'""')+'"',c.orders,c.totalQty,c.product].join(",")+"\n";});
-  makeCSV(csv,"AA-Probics-Regular-Customers-"+new Date().toISOString().slice(0,10)+".csv");
-  alert("Regular Customers File Saved");
-}
-function checkBackup(){
-  let last=Number(localStorage.getItem("aaLastBackup")||0);
-  $("lastBackup").innerText=last?new Date(last).toLocaleDateString("en-IN"):"Never";
-  $("backupAlert").style.display=(!last||Date.now()-last>7*24*60*60*1000)?"block":"none";
-}
-function buildRegular(){
-  let map={};
-  customers.forEach(c=>{
-    let key=cleanMobile(c.mobile);
-    if(!key)return;
-    if(!map[key])map[key]={name:c.name,mobile:c.mobile,address:c.address,product:c.product,orders:0,totalQty:0};
-    map[key].orders++;
-    map[key].totalQty+=Number(c.qty||0);
-  });
-  regularCustomers=Object.values(map).filter(c=>c.orders>=REGULAR_LIMIT)
-    .sort((a,b)=>b.orders-a.orders);
-  return map;
-}
+if(!regularCustomers.length)return alert("No regular customers found");
+let csv="Name,Mobile,Address,Total Orders,Total Quantity,Last Product\n";
+regularCustomers.forEach(c=>csv+=[c.name,c.mobile,'"'+(c.address||"").replace(/"/g,'""')+'"',c.orders,c.totalQty,c.product].join(",")+"\n");
+csvFile(csv,"AA-Probics-Regular-Customers.csv");}
+function downloadInvoices(){
+if(!invoices.length)return alert("No invoices found");
+let csv="Customer,Mobile,Product,Quantity,Amount,Date,Payment\n";
+invoices.forEach(c=>csv+=[c.name,c.mobile,c.product,c.qty,c.amount,c.date,c.status].join(",")+"\n");
+csvFile(csv,"AA-Probics-Invoices.csv");}
+function checkBackup(){let last=Number(localStorage.getItem("aaLastBackup")||0);
+$("lastBackup").innerText=last?new Date(last).toLocaleDateString("en-IN"):"Never";}
+
+function buildRegular(){let map={};
+customers.forEach(c=>{let key=cleanMobile(c.mobile);if(!key)return;
+if(!map[key])map[key]={name:c.name,mobile:c.mobile,address:c.address,product:c.product,orders:0,totalQty:0};
+map[key].orders++;map[key].totalQty+=Number(c.qty||0);});
+regularCustomers=Object.values(map).filter(c=>c.orders>=2).sort((a,b)=>b.orders-a.orders);
+return map;}
+function bar(label,value,max){let w=max?Math.max(4,value/max*62):4;
+return "<div class='barRow'><div style='width:150px'>"+label+"</div><div class='bar' style='width:"+w+"%'></div><b>"+value+"</b></div>";}
+function diffText(today,yesterday){let d=today-yesterday;
+return "<span class='"+(d>=0?"up":"down")+"'>"+(d>=0?"▲ +":"▼ ")+d+"</span> <span class='muted'>vs yesterday ("+yesterday+")</span>";}
+
 function show(){
-  let map=buildRegular();
-  let q=$("searchBox").value.toLowerCase();
+let map=buildRegular(),q=$("topSearch").value.toLowerCase();
+let today=new Date().toISOString().slice(0,10);
+let yest=new Date(Date.now()-86400000).toISOString().slice(0,10);
+let pending=customers.filter(c=>c.status=="Pending").length;
+let delivered=customers.filter(c=>c.status=="Delivered").length;
+let revenue=invoices.filter(c=>c.status=="Paid").reduce((s,c)=>s+Number(c.amount||0),0);
+let unpaid=invoices.filter(c=>c.status!="Paid").reduce((s,c)=>s+Number(c.amount||0),0);
+let stock=products.reduce((s,c)=>s+Number(c.stock||0),0);
+let todayLeads=customers.filter(c=>c.date==today).length;
+let yestLeads=customers.filter(c=>c.date==yest).length;
+let todayDel=customers.filter(c=>c.date==today&&c.status=="Delivered").length;
+let yestDel=customers.filter(c=>c.date==yest&&c.status=="Delivered").length;
 
-  $("regularList").innerHTML=regularCustomers.length?"":"<tr><td colspan='7'>No regular customers yet</td></tr>";
-  regularCustomers.forEach((c,i)=>{
-    $("regularList").innerHTML+="<tr class='regularRow'><td>"+esc(c.name)+" <span class='badge'>⭐ REGULAR</span></td><td>"+esc(c.mobile)+"</td><td>"+esc(c.address)+"</td><td>"+c.orders+"</td><td>"+c.totalQty+"</td><td>"+esc(c.product)+"</td><td><button class='wa' onclick='regularWhatsApp("+i+")'>WhatsApp</button></td></tr>";
-  });
+$("todayLeads").innerText=todayLeads;
+$("todayLeadsDiff").innerHTML=diffText(todayLeads,yestLeads);
+$("todayDelivered").innerText=todayDel;
+$("todayDeliveredDiff").innerHTML=diffText(todayDel,yestDel);
+$("followDue").innerText=tasks.filter(c=>c.status!="Done").length;
+$("openOrders").innerText=pending;
+$("perfRevenue").innerText="₹"+revenue;
+$("perfDeals").innerText=delivered;
+$("perfLeads").innerText=customers.length;
+$("perfProgress").innerText=pending;
+$("perfConversion").innerText=(customers.length?Math.round(delivered/customers.length*100):0)+"%";
+$("perfActivities").innerText=customers.length+invoices.length+tasks.length;
+$("repOrders").innerText=customers.length;
+$("repRegular").innerText=regularCustomers.length;
+$("repRevenue").innerText="₹"+revenue;
+$("repUnpaid").innerText="₹"+unpaid;
+$("repProducts").innerText=products.length;
+$("repStock").innerText=stock;
 
-  $("customerList").innerHTML="";
-  customers.forEach((c,i)=>{
-    let count=map[cleanMobile(c.mobile)]?map[cleanMobile(c.mobile)].orders:1;
-    let isRegular=count>=REGULAR_LIMIT;
-    if(((c.name||"")+(c.mobile||"")+(c.address||"")).toLowerCase().includes(q)){
-      let statusClass=c.status=="Delivered"?"delivered":"pending";
-      $("customerList").innerHTML+="<tr class='"+(isRegular?"regularRow":"")+"'><td>"+esc(c.name)+(isRegular?" <span class='badge'>⭐ REGULAR x"+count+"</span>":"")+"</td><td>"+esc(c.mobile)+"</td><td>"+esc(c.address)+"</td><td>"+esc(c.product)+"</td><td>"+esc(c.qty)+"</td><td>"+esc(c.date)+"</td><td><select class='"+statusClass+"' onchange=\"updateStatus('"+c.id+"',this.value)\"><option "+(c.status=="Pending"?"selected":"")+">Pending</option><option "+(c.status=="Delivered"?"selected":"")+">Delivered</option></select></td><td><button class='wa' onclick='sendWhatsApp("+i+")'>WhatsApp Reminder</button><button onclick='sendSMS("+i+")'>Send SMS</button><button class='red' onclick='delCustomer("+i+")'>Delete</button></td></tr>";
-    }
-  });
+let max=Math.max(customers.length,pending,delivered,regularCustomers.length,1);
+$("pipeline").innerHTML=bar("New Leads",customers.length,max)+bar("In Progress",pending,max)+bar("Delivered / Won",delivered,max)+bar("Regular ⭐",regularCustomers.length,max);
+$("reportBars").innerHTML=$("pipeline").innerHTML;
 
-  $("totalCount").innerText=customers.length;
-  $("regularCount").innerText=regularCustomers.length;
-  $("pendingCount").innerText=customers.filter(c=>c.status=="Pending").length;
-  $("deliveredCount").innerText=customers.filter(c=>c.status=="Delivered").length;
-}
+let sources={};customers.forEach(c=>{let s=c.source||"Other";sources[s]=(sources[s]||0)+1;});
+let smax=Math.max(...Object.values(sources),1);
+$("leadSources").innerHTML=Object.keys(sources).length?
+Object.entries(sources).map(([k,v])=>bar(k,v,smax)).join(""):"No leads yet";
+
+let todays=tasks.filter(c=>c.date==today);
+$("todayTasks").innerHTML=todays.length?todays.map(c=>
+"<div class='row'><span>"+(c.status=="Done"?"✅":"⬜")+" "+esc(c.title)+"</span><b>"+esc(c.status)+"</b></div>").join("")
+:"<p class='muted'>No tasks for today 🎉</p>";
+
+$("recentLeads").innerHTML=customers.length?customers.slice(0,6).map(c=>
+"<div class='row'><span><span class='avatar'>"+esc((c.name||"?")[0].toUpperCase())+"</span><b>"+esc(c.name)+"</b><br><span class='muted'>"+esc(c.mobile)+" • "+esc(c.product)+"</span></span><span class='badge'>"+esc(c.status)+"</span></div>").join("")
+:"No leads yet";
+
+let activity=[
+...customers.slice(0,4).map(c=>"👥 New lead: <b>"+esc(c.name)+"</b> - "+esc(c.product)),
+...invoices.slice(0,3).map(c=>"🧾 Invoice: <b>"+esc(c.name)+"</b> - ₹"+esc(c.amount)+" ("+esc(c.status)+")"),
+...tasks.slice(0,3).map(c=>"✅ Task: <b>"+esc(c.title)+"</b> - "+esc(c.status))];
+$("recentActivity").innerHTML=activity.length?activity.slice(0,7).map(a=>"<div class='row'><span>"+a+"</span></div>").join(""):"No activity yet";
+
+$("customerList").innerHTML="";
+customers.forEach((c,i)=>{
+let count=map[cleanMobile(c.mobile)]?.orders||1,reg=count>=2;
+if(((c.name||"")+(c.mobile||"")+(c.address||"")).toLowerCase().includes(q)){
+$("customerList").innerHTML+="<tr class='"+(reg?"regularRow":"")+"'><td><b>"+esc(c.name)+"</b>"+(reg?" <span class='badge'>⭐ REGULAR x"+count+"</span>":"")+"</td><td>"+esc(c.mobile)+"</td><td>"+esc(c.address)+"</td><td>"+esc(c.product)+"</td><td>"+esc(c.qty)+"</td><td>"+esc(c.source||"Other")+"</td><td>"+esc(c.date)+"</td><td><select onchange=\"updateField('customers','"+c.id+"','status',this.value)\"><option "+(c.status=="Pending"?"selected":"")+">Pending</option><option "+(c.status=="Delivered"?"selected":"")+">Delivered</option></select></td><td><button class='wa' onclick='sendWhatsApp("+i+")'>WhatsApp</button><button onclick='sendSMS("+i+")'>SMS</button><button class='red' onclick=\"deleteItem('customers','"+c.id+"')\">Delete</button></td></tr>";}});
+
+$("regularList").innerHTML=regularCustomers.length?"":"<tr><td colspan='7'>No regular customers yet</td></tr>";
+regularCustomers.forEach((c,i)=>{
+$("regularList").innerHTML+="<tr class='regularRow'><td><b>"+esc(c.name)+"</b> <span class='badge'>⭐ REGULAR</span></td><td>"+esc(c.mobile)+"</td><td>"+esc(c.address)+"</td><td>"+c.orders+"</td><td>"+c.totalQty+"</td><td>"+esc(c.product)+"</td><td><button class='wa' onclick='regularWhatsApp("+i+")'>WhatsApp</button></td></tr>";});
+
+$("invoiceList").innerHTML=invoices.length?"":"<tr><td colspan='8'>No invoices yet</td></tr>";
+invoices.forEach(c=>{
+$("invoiceList").innerHTML+="<tr><td>"+esc(c.name)+"</td><td>"+esc(c.mobile)+"</td><td>"+esc(c.product)+"</td><td>"+esc(c.qty)+"</td><td>₹"+esc(c.amount)+"</td><td>"+esc(c.date)+"</td><td><select onchange=\"updateField('invoices','"+c.id+"','status',this.value)\"><option "+(c.status=="Unpaid"?"selected":"")+">Unpaid</option><option "+(c.status=="Paid"?"selected":"")+">Paid</option></select></td><td><button class='red' onclick=\"deleteItem('invoices','"+c.id+"')\">Delete</button></td></tr>";});
+
+$("productList").innerHTML=products.length?"":"<tr><td colspan='4'>No products yet</td></tr>";
+products.forEach(c=>{
+$("productList").innerHTML+="<tr><td>"+esc(c.name)+"</td><td>₹"+esc(c.price)+"</td><td>"+esc(c.stock)+"</td><td><button class='red' onclick=\"deleteItem('products','"+c.id+"')\">Delete</button></td></tr>";});
+
+$("taskList").innerHTML=tasks.length?"":"<tr><td colspan='4'>No tasks yet</td></tr>";
+tasks.forEach(c=>{
+$("taskList").innerHTML+="<tr><td>"+esc(c.title)+"</td><td>"+esc(c.date)+"</td><td><select onchange=\"updateField('tasks','"+c.id+"','status',this.value)\"><option "+(c.status=="Pending"?"selected":"")+">Pending</option><option "+(c.status=="Done"?"selected":"")+">Done</option></select></td><td><button class='red' onclick=\"deleteItem('tasks','"+c.id+"')\">Delete</button></td></tr>";});
 checkBackup();
-</script>
-</body>
-</html>
+}
+</script></body></html>

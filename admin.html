@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AA Probics Admin</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#071f16;color:#fff}
+header{background:linear-gradient(135deg,#0b3d2a,#071f16);padding:25px;border-bottom:3px solid #d4af37}
+h1{margin:0;color:#f5d76e} .sub{color:#cfe8dc}
+.wrap{max-width:1100px;margin:auto;padding:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin:20px 0}
+.card{background:#0e4630;border:1px solid #d4af37;border-radius:15px;padding:20px}
+.card b{font-size:32px;color:#f5d76e}
+.box{background:#fff;color:#111;border-radius:18px;padding:22px;margin:20px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #ccc;border-radius:10px}
+button{background:#0b6b43;color:#fff;border:0;padding:13px 20px;border-radius:10px;cursor:pointer;font-weight:bold}
+.gold{background:#d4af37;color:#111}.red{background:#c0392b}
+table{width:100%;border-collapse:collapse;margin-top:15px}
+th,td{padding:11px;border-bottom:1px solid #ddd;text-align:left}
+th{background:#0b3d2a;color:#fff}
+@media(max-width:700px){table{font-size:13px}}
+</style>
+</head>
+<body>
+<header><h1>AA PROBICS</h1><div class="sub">Premium Admin Dashboard</div></header>
+<div class="wrap">
+<div class="cards">
+<div class="card">Total Customers<br><b id="total">0</b></div>
+<div class="card">Pending<br><b id="pending">0</b></div>
+<div class="card">Delivered<br><b id="delivered">0</b></div>
+</div>
+
+<div class="box">
+<h2>Add Customer Manually</h2>
+<div class="grid">
+<input id="name" placeholder="Customer Name">
+<input id="mobile" placeholder="Mobile Number" type="tel">
+<input id="product" placeholder="Product Name">
+<input id="qty" placeholder="Quantity" type="number">
+<select id="status"><option>Pending</option><option>Delivered</option></select>
+<input id="date" type="date">
+</div><br>
+<textarea id="address" placeholder="Customer Address"></textarea><br><br>
+<button class="gold" onclick="saveCustomer()">Save Customer</button>
+</div>
+
+<div class="box">
+<h2>Customer List</h2>
+<input id="search" placeholder="Search name or mobile..." oninput="show()">
+<div style="overflow:auto"><table>
+<thead><tr><th>Name</th><th>Mobile</th><th>Product</th><th>Qty</th><th>Status</th><th>Action</th></tr></thead>
+<tbody id="list"></tbody>
+</table></div>
+</div>
+</div>
+
+<script>
+let customers=JSON.parse(localStorage.getItem("aaCustomers")||"[]");
+function saveCustomer(){
+let c={name:name.value.trim(),mobile:mobile.value.trim(),product:product.value.trim(),qty:qty.value,status:status.value,date:date.value,address:address.value.trim()};
+if(!c.name||!c.mobile){alert("Name and Mobile Number hakbeku bro");return;}
+customers.unshift(c);localStorage.setItem("aaCustomers",JSON.stringify(customers));
+document.querySelectorAll("input,textarea").forEach(e=>{if(e.id!="search")e.value=""});show();alert("Customer Saved");
+}
+function sendSMS(i){
+let c=customers[i];
+let msg=`Hello ${c.name}, your order for ${c.product} (${c.qty}) is ${c.status}. Thank you - AA Probics`;
+location.href=`sms:${c.mobile}?&body=${encodeURIComponent(msg)}`;
+}
+function del(i){if(confirm("Delete madbeka?")){customers.splice(i,1);localStorage.setItem("aaCustomers",JSON.stringify(customers));show();}}
+function show(){
+let q=(search.value||"").toLowerCase();list.innerHTML="";
+customers.forEach((c,i)=>{
+if((c.name+c.mobile).toLowerCase().includes(q)){
+list.innerHTML+=`<tr><td>${c.name}</td><td>${c.mobile}</td><td>${c.product}</td><td>${c.qty}</td><td>${c.status}</td>
+<td><button onclick="sendSMS(${i})">Send SMS</button> <button class="red" onclick="del(${i})">Delete</button></td></tr>`;
+}});
+total.innerText=customers.length;
+pending.innerText=customers.filter(c=>c.status=="Pending").length;
+delivered.innerText=customers.filter(c=>c.status=="Delivered").length;
+}
+show();
+</script>
+</body>
+</html>

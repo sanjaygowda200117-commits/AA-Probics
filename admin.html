@@ -8,18 +8,20 @@
 *{box-sizing:border-box;font-family:Arial,sans-serif}
 body{margin:0;background:#071f16;color:#fff}
 header{border-bottom:3px solid #d4af37}
-.wrap{max-width:1150px;margin:auto;padding:20px}
+.wrap{max-width:1250px;margin:auto;padding:20px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin:20px 0}
 .card{background:#0e4630;border:1px solid #d4af37;border-radius:15px;padding:20px}
 .card b{font-size:32px;color:#f5d76e}
 .box{background:#fff;color:#111;border-radius:18px;padding:22px;margin:20px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 input,select,textarea{width:100%;padding:13px;border:1px solid #ccc;border-radius:10px}
+td select{padding:8px;font-weight:bold}
+.pending{background:#fff3cd}.delivered{background:#d1e7dd}
 button{background:#0b6b43;color:#fff;border:0;padding:11px 16px;border-radius:10px;cursor:pointer;font-weight:bold;margin:2px}
 .gold{background:#d4af37;color:#111}.red{background:#c0392b}.wa{background:#25D366}
 #backupAlert{display:none;background:#fff3cd;color:#664d03;padding:16px;border-radius:14px;margin:15px 0;font-weight:bold}
 table{width:100%;border-collapse:collapse;margin-top:15px}
-th,td{padding:11px;border-bottom:1px solid #ddd;text-align:left}
+th,td{padding:11px;border-bottom:1px solid #ddd;text-align:left;vertical-align:top}
 th{background:#0b3d2a;color:#fff}
 .regularRow{background:#fff3cd!important;font-weight:bold}
 .badge{background:#d4af37;color:#111;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:bold;white-space:nowrap}
@@ -53,7 +55,7 @@ th{background:#0b3d2a;color:#fff}
 </div>
 
 <div class="box">
-<h2>Add Customer Manually</h2>
+<h2>Add Customer</h2>
 <div class="grid">
 <input id="custName" placeholder="Customer Name">
 <input id="custMobile" placeholder="Mobile Number" type="tel">
@@ -62,7 +64,7 @@ th{background:#0b3d2a;color:#fff}
 <select id="custStatus"><option>Pending</option><option>Delivered</option></select>
 <input id="custDate" type="date">
 </div><br>
-<textarea id="custAddress" placeholder="Customer Address"></textarea><br><br>
+<textarea id="custAddress" placeholder="Full Customer Address"></textarea><br><br>
 <button class="gold" id="saveBtn" type="button">Save Customer</button>
 <button onclick="downloadBackup()">Download Weekly Backup</button>
 </div>
@@ -72,16 +74,16 @@ th{background:#0b3d2a;color:#fff}
 <p>Customers who ordered 2 or more times</p>
 <button class="gold" onclick="downloadRegular()">Download Regular Customers File</button>
 <div style="overflow:auto"><table>
-<thead><tr><th>Name</th><th>Mobile</th><th>Total Orders</th><th>Total Quantity</th><th>Last Product</th><th>Action</th></tr></thead>
+<thead><tr><th>Name</th><th>Mobile</th><th>Address</th><th>Total Orders</th><th>Total Quantity</th><th>Last Product</th><th>Action</th></tr></thead>
 <tbody id="regularList"></tbody>
 </table></div>
 </div>
 
 <div class="box">
 <h2>All Customers List</h2>
-<input id="searchBox" placeholder="Search name or mobile...">
+<input id="searchBox" placeholder="Search name, mobile or address...">
 <div style="overflow:auto"><table>
-<thead><tr><th>Name</th><th>Mobile</th><th>Product</th><th>Qty</th><th>Status</th><th>Action</th></tr></thead>
+<thead><tr><th>Name</th><th>Mobile</th><th>Address</th><th>Product</th><th>Qty</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
 <tbody id="customerList"></tbody>
 </table></div>
 </div>
@@ -137,6 +139,13 @@ $("saveBtn").onclick=async()=>{
   }catch(e){alert("Save failed: "+e.message);}
 };
 
+async function updateStatus(id,status){
+  try{
+    await db.collection("customers").doc(id).update({status:status});
+    alert("Status Updated: "+status);
+  }catch(e){alert("Status update failed: "+e.message);}
+}
+
 $("searchBox").addEventListener("input",show);
 function esc(s){return String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));}
 function cleanMobile(m){m=String(m||"").replace(/\D/g,"");if(m.length==10)m="91"+m;return m;}
@@ -161,15 +170,15 @@ function makeCSV(rows,filename){
 }
 function downloadBackup(){
   if(!customers.length){alert("No customers found");return;}
-  let csv="Name,Mobile,Product,Quantity,Status,Date,Address\n";
-  customers.forEach(c=>{csv+=[c.name,c.mobile,c.product,c.qty,c.status,c.date,'"'+(c.address||"").replace(/"/g,'""')+'"'].join(",")+"\n";});
+  let csv="Name,Mobile,Address,Product,Quantity,Status,Date\n";
+  customers.forEach(c=>{csv+=[c.name,c.mobile,'"'+(c.address||"").replace(/"/g,'""')+'"',c.product,c.qty,c.status,c.date].join(",")+"\n";});
   makeCSV(csv,"AA-Probics-Customers-"+new Date().toISOString().slice(0,10)+".csv");
   localStorage.setItem("aaLastBackup",Date.now());checkBackup();alert("Backup Saved");
 }
 function downloadRegular(){
   if(!regularCustomers.length){alert("No regular customers found");return;}
-  let csv="Name,Mobile,Total Orders,Total Quantity,Last Product,Address\n";
-  regularCustomers.forEach(c=>{csv+=[c.name,c.mobile,c.orders,c.totalQty,c.product,'"'+(c.address||"").replace(/"/g,'""')+'"'].join(",")+"\n";});
+  let csv="Name,Mobile,Address,Total Orders,Total Quantity,Last Product\n";
+  regularCustomers.forEach(c=>{csv+=[c.name,c.mobile,'"'+(c.address||"").replace(/"/g,'""')+'"',c.orders,c.totalQty,c.product].join(",")+"\n";});
   makeCSV(csv,"AA-Probics-Regular-Customers-"+new Date().toISOString().slice(0,10)+".csv");
   alert("Regular Customers File Saved");
 }
@@ -183,7 +192,7 @@ function buildRegular(){
   customers.forEach(c=>{
     let key=cleanMobile(c.mobile);
     if(!key)return;
-    if(!map[key])map[key]={name:c.name,mobile:c.mobile,product:c.product,address:c.address,orders:0,totalQty:0};
+    if(!map[key])map[key]={name:c.name,mobile:c.mobile,address:c.address,product:c.product,orders:0,totalQty:0};
     map[key].orders++;
     map[key].totalQty+=Number(c.qty||0);
   });
@@ -195,17 +204,18 @@ function show(){
   let map=buildRegular();
   let q=$("searchBox").value.toLowerCase();
 
-  $("regularList").innerHTML=regularCustomers.length?"":"<tr><td colspan='6'>No regular customers yet</td></tr>";
+  $("regularList").innerHTML=regularCustomers.length?"":"<tr><td colspan='7'>No regular customers yet</td></tr>";
   regularCustomers.forEach((c,i)=>{
-    $("regularList").innerHTML+="<tr class='regularRow'><td>"+esc(c.name)+" <span class='badge'>⭐ REGULAR</span></td><td>"+esc(c.mobile)+"</td><td>"+c.orders+"</td><td>"+c.totalQty+"</td><td>"+esc(c.product)+"</td><td><button class='wa' onclick='regularWhatsApp("+i+")'>WhatsApp</button></td></tr>";
+    $("regularList").innerHTML+="<tr class='regularRow'><td>"+esc(c.name)+" <span class='badge'>⭐ REGULAR</span></td><td>"+esc(c.mobile)+"</td><td>"+esc(c.address)+"</td><td>"+c.orders+"</td><td>"+c.totalQty+"</td><td>"+esc(c.product)+"</td><td><button class='wa' onclick='regularWhatsApp("+i+")'>WhatsApp</button></td></tr>";
   });
 
   $("customerList").innerHTML="";
   customers.forEach((c,i)=>{
     let count=map[cleanMobile(c.mobile)]?map[cleanMobile(c.mobile)].orders:1;
     let isRegular=count>=REGULAR_LIMIT;
-    if(((c.name||"")+(c.mobile||"")).toLowerCase().includes(q)){
-      $("customerList").innerHTML+="<tr class='"+(isRegular?"regularRow":"")+"'><td>"+esc(c.name)+(isRegular?" <span class='badge'>⭐ REGULAR x"+count+"</span>":"")+"</td><td>"+esc(c.mobile)+"</td><td>"+esc(c.product)+"</td><td>"+esc(c.qty)+"</td><td>"+esc(c.status)+"</td><td><button class='wa' onclick='sendWhatsApp("+i+")'>WhatsApp Reminder</button><button onclick='sendSMS("+i+")'>Send SMS</button><button class='red' onclick='delCustomer("+i+")'>Delete</button></td></tr>";
+    if(((c.name||"")+(c.mobile||"")+(c.address||"")).toLowerCase().includes(q)){
+      let statusClass=c.status=="Delivered"?"delivered":"pending";
+      $("customerList").innerHTML+="<tr class='"+(isRegular?"regularRow":"")+"'><td>"+esc(c.name)+(isRegular?" <span class='badge'>⭐ REGULAR x"+count+"</span>":"")+"</td><td>"+esc(c.mobile)+"</td><td>"+esc(c.address)+"</td><td>"+esc(c.product)+"</td><td>"+esc(c.qty)+"</td><td>"+esc(c.date)+"</td><td><select class='"+statusClass+"' onchange=\"updateStatus('"+c.id+"',this.value)\"><option "+(c.status=="Pending"?"selected":"")+">Pending</option><option "+(c.status=="Delivered"?"selected":"")+">Delivered</option></select></td><td><button class='wa' onclick='sendWhatsApp("+i+")'>WhatsApp Reminder</button><button onclick='sendSMS("+i+")'>Send SMS</button><button class='red' onclick='delCustomer("+i+")'>Delete</button></td></tr>";
     }
   });
 

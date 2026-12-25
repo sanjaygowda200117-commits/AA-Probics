@@ -7,8 +7,7 @@
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
 body{margin:0;background:#071f16;color:#fff}
-header{background:linear-gradient(135deg,#0b3d2a,#071f16);padding:25px;border-bottom:3px solid #d4af37}
-h1{margin:0;color:#f5d76e}.sub{color:#cfe8dc}
+header{border-bottom:3px solid #d4af37}
 .wrap{max-width:1150px;margin:auto;padding:20px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin:20px 0}
 .card{background:#0e4630;border:1px solid #d4af37;border-radius:15px;padding:20px}
@@ -29,7 +28,7 @@ th{background:#0b3d2a;color:#fff}
 </style>
 </head>
 <body>
-<header><h1>AA PROBICS</h1><div class="sub">Premium Admin Dashboard</div></header>
+<header style="padding:0"><img src="bannerr.jpg.jpeg" alt="AA Probics" style="width:100%;display:block;max-height:420px;object-fit:cover"></header>
 
 <div class="box" id="loginBox">
 <h2>Admin Login</h2>
@@ -141,7 +140,6 @@ $("saveBtn").onclick=async()=>{
 $("searchBox").addEventListener("input",show);
 function esc(s){return String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));}
 function cleanMobile(m){m=String(m||"").replace(/\D/g,"");if(m.length==10)m="91"+m;return m;}
-function mobileKey(m){return cleanMobile(m);}
 function reminderText(c){return "Hello "+c.name+" 🙏\nReminder from AA Probics.\nYour order: "+c.product+" ("+c.qty+")\nStatus: "+c.status+"\nPlease reply for any help. Thank you!";}
 function sendSMS(i){location.href="sms:"+customers[i].mobile+"?&body="+encodeURIComponent(reminderText(customers[i]));}
 function sendWhatsApp(i){window.open("https://wa.me/"+cleanMobile(customers[i].mobile)+"?text="+encodeURIComponent(reminderText(customers[i])),"_blank");}
@@ -183,7 +181,7 @@ function checkBackup(){
 function buildRegular(){
   let map={};
   customers.forEach(c=>{
-    let key=mobileKey(c.mobile);
+    let key=cleanMobile(c.mobile);
     if(!key)return;
     if(!map[key])map[key]={name:c.name,mobile:c.mobile,product:c.product,address:c.address,orders:0,totalQty:0};
     map[key].orders++;
@@ -204,7 +202,7 @@ function show(){
 
   $("customerList").innerHTML="";
   customers.forEach((c,i)=>{
-    let count=map[mobileKey(c.mobile)]?map[mobileKey(c.mobile)].orders:1;
+    let count=map[cleanMobile(c.mobile)]?map[cleanMobile(c.mobile)].orders:1;
     let isRegular=count>=REGULAR_LIMIT;
     if(((c.name||"")+(c.mobile||"")).toLowerCase().includes(q)){
       $("customerList").innerHTML+="<tr class='"+(isRegular?"regularRow":"")+"'><td>"+esc(c.name)+(isRegular?" <span class='badge'>⭐ REGULAR x"+count+"</span>":"")+"</td><td>"+esc(c.mobile)+"</td><td>"+esc(c.product)+"</td><td>"+esc(c.qty)+"</td><td>"+esc(c.status)+"</td><td><button class='wa' onclick='sendWhatsApp("+i+")'>WhatsApp Reminder</button><button onclick='sendSMS("+i+")'>Send SMS</button><button class='red' onclick='delCustomer("+i+")'>Delete</button></td></tr>";

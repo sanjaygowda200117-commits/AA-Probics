@@ -40,7 +40,7 @@ th{background:#0b3d2a;color:#fff}
 <div class="wrap" id="app">
 <button class="red" id="logoutBtn" style="float:right">Logout</button>
 <div style="clear:both"></div>
-<div id="backupAlert">⚠️ Weekly backup time aaytu bro!
+<div id="backupAlert">⚠️ Weekly backup reminder!
 <button class="gold" onclick="downloadBackup()">Download Backup</button></div>
 
 <div class="cards">
@@ -92,9 +92,9 @@ const $=id=>document.getElementById(id);
 let customers=[], unsub=null;
 
 $("loginBtn").onclick=()=>{
-  $("loginMsg").innerText="Login aagtide...";
+  $("loginMsg").innerText="Logging in...";
   auth.signInWithEmailAndPassword($("loginEmail").value.trim(),$("loginPass").value)
-  .catch(e=>$("loginMsg").innerText="Email athava password tappu bro");
+  .catch(e=>$("loginMsg").innerText="Wrong email or password");
 };
 $("logoutBtn").onclick=()=>auth.signOut();
 
@@ -120,12 +120,12 @@ $("saveBtn").onclick=async()=>{
   status:$("custStatus").value,date:$("custDate").value,
   address:$("custAddress").value.trim(),
   createdAt:firebase.firestore.FieldValue.serverTimestamp()};
-  if(!c.name||!c.mobile){alert("Name and Mobile Number hakbeku bro");return;}
+  if(!c.name||!c.mobile){alert("Name and Mobile Number are required");return;}
   try{
     await db.collection("customers").add(c);
     ["custName","custMobile","custProduct","custQty","custDate","custAddress"].forEach(id=>$(id).value="");
-    alert("Customer Saved Bro");
-  }catch(e){alert("Save aaglilla: "+e.message);}
+    alert("Customer Saved");
+  }catch(e){alert("Save failed: "+e.message);}
 };
 
 $("searchBox").addEventListener("input",show);
@@ -135,13 +135,13 @@ function reminderText(c){return "Hello "+c.name+" 🙏\nReminder from AA Probics
 function sendSMS(i){location.href="sms:"+customers[i].mobile+"?&body="+encodeURIComponent(reminderText(customers[i]));}
 function sendWhatsApp(i){window.open("https://wa.me/"+cleanMobile(customers[i].mobile)+"?text="+encodeURIComponent(reminderText(customers[i])),"_blank");}
 async function delCustomer(i){
-  if(confirm("Delete madbeka?")){
+  if(confirm("Delete this customer?")){
     try{await db.collection("customers").doc(customers[i].id).delete();}
-    catch(e){alert("Delete aaglilla: "+e.message);}
+    catch(e){alert("Delete failed: "+e.message);}
   }
 }
 function downloadBackup(){
-  if(!customers.length){alert("Customer illa bro");return;}
+  if(!customers.length){alert("No customers found");return;}
   let csv="Name,Mobile,Product,Quantity,Status,Date,Address\n";
   customers.forEach(c=>{csv+=[c.name,c.mobile,c.product,c.qty,c.status,c.date,'"'+(c.address||"").replace(/"/g,'""')+'"'].join(",")+"\n";});
   let a=document.createElement("a");
@@ -149,7 +149,7 @@ function downloadBackup(){
   a.download="AA-Probics-Customers-"+new Date().toISOString().slice(0,10)+".csv";
   a.click();
   localStorage.setItem("aaLastBackup",Date.now());
-  checkBackup();alert("Backup Saved Bro");
+  checkBackup();alert("Backup Saved");
 }
 function checkBackup(){
   let last=Number(localStorage.getItem("aaLastBackup")||0);

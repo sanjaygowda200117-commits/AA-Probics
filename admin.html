@@ -17,11 +17,13 @@ h1{margin:0;color:#f5d76e}.sub{color:#cfe8dc}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 input,select,textarea{width:100%;padding:13px;border:1px solid #ccc;border-radius:10px}
 button{background:#0b6b43;color:#fff;border:0;padding:11px 16px;border-radius:10px;cursor:pointer;font-weight:bold;margin:2px}
-.gold{background:#d4af37;color:#111}.red{background:#c0392b}.wa{background:#25D366;color:#fff}
+.gold{background:#d4af37;color:#111}.red{background:#c0392b}.wa{background:#25D366}
 #backupAlert{display:none;background:#fff3cd;color:#664d03;padding:16px;border-radius:14px;margin:15px 0;font-weight:bold}
 table{width:100%;border-collapse:collapse;margin-top:15px}
 th,td{padding:11px;border-bottom:1px solid #ddd;text-align:left}
 th{background:#0b3d2a;color:#fff}
+.regularRow{background:#fff3cd!important;font-weight:bold}
+.badge{background:#d4af37;color:#111;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:bold;white-space:nowrap}
 #loginBox{max-width:420px;margin:60px auto}
 #app{display:none}
 </style>
@@ -44,7 +46,8 @@ th{background:#0b3d2a;color:#fff}
 <button class="gold" onclick="downloadBackup()">Download Backup</button></div>
 
 <div class="cards">
-<div class="card">Total Customers<br><b id="totalCount">0</b></div>
+<div class="card">Total Orders<br><b id="totalCount">0</b></div>
+<div class="card">Regular Customers<br><b id="regularCount">0</b></div>
 <div class="card">Pending<br><b id="pendingCount">0</b></div>
 <div class="card">Delivered<br><b id="deliveredCount">0</b></div>
 <div class="card">Last Backup<br><b id="lastBackup" style="font-size:18px">-</b></div>
@@ -65,8 +68,18 @@ th{background:#0b3d2a;color:#fff}
 <button onclick="downloadBackup()">Download Weekly Backup</button>
 </div>
 
+<div class="box" style="border:3px solid #d4af37">
+<h2>⭐ Regular Customers List</h2>
+<p>Customers who ordered 2 or more times</p>
+<button class="gold" onclick="downloadRegular()">Download Regular Customers File</button>
+<div style="overflow:auto"><table>
+<thead><tr><th>Name</th><th>Mobile</th><th>Total Orders</th><th>Total Quantity</th><th>Last Product</th><th>Action</th></tr></thead>
+<tbody id="regularList"></tbody>
+</table></div>
+</div>
+
 <div class="box">
-<h2>Customer List</h2>
+<h2>All Customers List</h2>
 <input id="searchBox" placeholder="Search name or mobile...">
 <div style="overflow:auto"><table>
 <thead><tr><th>Name</th><th>Mobile</th><th>Product</th><th>Qty</th><th>Status</th><th>Action</th></tr></thead>
@@ -89,7 +102,8 @@ firebase.initializeApp({
 });
 const auth=firebase.auth(), db=firebase.firestore();
 const $=id=>document.getElementById(id);
-let customers=[], unsub=null;
+let customers=[], regularCustomers=[], unsub=null;
+const REGULAR_LIMIT=2;
 
 $("loginBtn").onclick=()=>{
   $("loginMsg").innerText="Logging in...";
@@ -100,17 +114,13 @@ $("logoutBtn").onclick=()=>auth.signOut();
 
 auth.onAuthStateChanged(user=>{
   if(user){
-    $("loginBox").style.display="none";
-    $("app").style.display="block";
+    $("loginBox").style.display="none";$("app").style.display="block";
     unsub=db.collection("customers").orderBy("createdAt","desc")
-      .onSnapshot(s=>{
-        customers=s.docs.map(d=>({id:d.id,...d.data()}));
-        show();
-      },e=>alert("Database error: "+e.message));
+      .onSnapshot(s=>{customers=s.docs.map(d=>({id:d.id,...d.data()}));show();},
+      e=>alert("Database error: "+e.message));
   }else{
     if(unsub)unsub();
-    $("loginBox").style.display="block";
-    $("app").style.display="none";
+    $("loginBox").style.display="block";$("app").style.display="none";
   }
 });
 
@@ -130,41 +140,79 @@ $("saveBtn").onclick=async()=>{
 
 $("searchBox").addEventListener("input",show);
 function esc(s){return String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));}
-function cleanMobile(m){m=String(m).replace(/\D/g,"");if(m.length==10)m="91"+m;return m;}
+function cleanMobile(m){m=String(m||"").replace(/\D/g,"");if(m.length==10)m="91"+m;return m;}
+function mobileKey(m){return cleanMobile(m);}
 function reminderText(c){return "Hello "+c.name+" 🙏\nReminder from AA Probics.\nYour order: "+c.product+" ("+c.qty+")\nStatus: "+c.status+"\nPlease reply for any help. Thank you!";}
 function sendSMS(i){location.href="sms:"+customers[i].mobile+"?&body="+encodeURIComponent(reminderText(customers[i]));}
 function sendWhatsApp(i){window.open("https://wa.me/"+cleanMobile(customers[i].mobile)+"?text="+encodeURIComponent(reminderText(customers[i])),"_blank");}
+function regularWhatsApp(i){
+  let c=regularCustomers[i];
+  let msg="Hello "+c.name+" 🙏\nThank you for being a regular customer of AA Probics ⭐\nPlease let us know if you need anything.";
+  window.open("https://wa.me/"+cleanMobile(c.mobile)+"?text="+encodeURIComponent(msg),"_blank");
+}
 async function delCustomer(i){
   if(confirm("Delete this customer?")){
     try{await db.collection("customers").doc(customers[i].id).delete();}
     catch(e){alert("Delete failed: "+e.message);}
   }
 }
+function makeCSV(rows,filename){
+  let a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([rows],{type:"text/csv"}));
+  a.download=filename;a.click();
+}
 function downloadBackup(){
   if(!customers.length){alert("No customers found");return;}
   let csv="Name,Mobile,Product,Quantity,Status,Date,Address\n";
   customers.forEach(c=>{csv+=[c.name,c.mobile,c.product,c.qty,c.status,c.date,'"'+(c.address||"").replace(/"/g,'""')+'"'].join(",")+"\n";});
-  let a=document.createElement("a");
-  a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
-  a.download="AA-Probics-Customers-"+new Date().toISOString().slice(0,10)+".csv";
-  a.click();
-  localStorage.setItem("aaLastBackup",Date.now());
-  checkBackup();alert("Backup Saved");
+  makeCSV(csv,"AA-Probics-Customers-"+new Date().toISOString().slice(0,10)+".csv");
+  localStorage.setItem("aaLastBackup",Date.now());checkBackup();alert("Backup Saved");
+}
+function downloadRegular(){
+  if(!regularCustomers.length){alert("No regular customers found");return;}
+  let csv="Name,Mobile,Total Orders,Total Quantity,Last Product,Address\n";
+  regularCustomers.forEach(c=>{csv+=[c.name,c.mobile,c.orders,c.totalQty,c.product,'"'+(c.address||"").replace(/"/g,'""')+'"'].join(",")+"\n";});
+  makeCSV(csv,"AA-Probics-Regular-Customers-"+new Date().toISOString().slice(0,10)+".csv");
+  alert("Regular Customers File Saved");
 }
 function checkBackup(){
   let last=Number(localStorage.getItem("aaLastBackup")||0);
   $("lastBackup").innerText=last?new Date(last).toLocaleDateString("en-IN"):"Never";
   $("backupAlert").style.display=(!last||Date.now()-last>7*24*60*60*1000)?"block":"none";
 }
+function buildRegular(){
+  let map={};
+  customers.forEach(c=>{
+    let key=mobileKey(c.mobile);
+    if(!key)return;
+    if(!map[key])map[key]={name:c.name,mobile:c.mobile,product:c.product,address:c.address,orders:0,totalQty:0};
+    map[key].orders++;
+    map[key].totalQty+=Number(c.qty||0);
+  });
+  regularCustomers=Object.values(map).filter(c=>c.orders>=REGULAR_LIMIT)
+    .sort((a,b)=>b.orders-a.orders);
+  return map;
+}
 function show(){
+  let map=buildRegular();
   let q=$("searchBox").value.toLowerCase();
+
+  $("regularList").innerHTML=regularCustomers.length?"":"<tr><td colspan='6'>No regular customers yet</td></tr>";
+  regularCustomers.forEach((c,i)=>{
+    $("regularList").innerHTML+="<tr class='regularRow'><td>"+esc(c.name)+" <span class='badge'>⭐ REGULAR</span></td><td>"+esc(c.mobile)+"</td><td>"+c.orders+"</td><td>"+c.totalQty+"</td><td>"+esc(c.product)+"</td><td><button class='wa' onclick='regularWhatsApp("+i+")'>WhatsApp</button></td></tr>";
+  });
+
   $("customerList").innerHTML="";
   customers.forEach((c,i)=>{
+    let count=map[mobileKey(c.mobile)]?map[mobileKey(c.mobile)].orders:1;
+    let isRegular=count>=REGULAR_LIMIT;
     if(((c.name||"")+(c.mobile||"")).toLowerCase().includes(q)){
-      $("customerList").innerHTML+="<tr><td>"+esc(c.name)+"</td><td>"+esc(c.mobile)+"</td><td>"+esc(c.product)+"</td><td>"+esc(c.qty)+"</td><td>"+esc(c.status)+"</td><td><button class='wa' onclick='sendWhatsApp("+i+")'>WhatsApp Reminder</button><button onclick='sendSMS("+i+")'>Send SMS</button><button class='red' onclick='delCustomer("+i+")'>Delete</button></td></tr>";
+      $("customerList").innerHTML+="<tr class='"+(isRegular?"regularRow":"")+"'><td>"+esc(c.name)+(isRegular?" <span class='badge'>⭐ REGULAR x"+count+"</span>":"")+"</td><td>"+esc(c.mobile)+"</td><td>"+esc(c.product)+"</td><td>"+esc(c.qty)+"</td><td>"+esc(c.status)+"</td><td><button class='wa' onclick='sendWhatsApp("+i+")'>WhatsApp Reminder</button><button onclick='sendSMS("+i+")'>Send SMS</button><button class='red' onclick='delCustomer("+i+")'>Delete</button></td></tr>";
     }
   });
+
   $("totalCount").innerText=customers.length;
+  $("regularCount").innerText=regularCustomers.length;
   $("pendingCount").innerText=customers.filter(c=>c.status=="Pending").length;
   $("deliveredCount").innerText=customers.filter(c=>c.status=="Delivered").length;
 }

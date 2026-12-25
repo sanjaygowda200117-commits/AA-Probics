@@ -56,7 +56,13 @@ th{color:#6b7280;font-size:13px}
 <div id="loginBox">
 <img src="bannerr.jpg.jpeg" alt="AA Probics"><h2>Admin Login</h2>
 <input id="loginEmail" type="email" placeholder="Email"><br><br>
-<input id="loginPass" type="password" placeholder="Password"><br><br>
+<div style="position:relative">
+<input id="loginPass" type="password" placeholder="Password" style="padding-right:48px">
+<button type="button" onclick="togglePassword()" style="position:absolute;right:6px;top:6px;background:transparent;color:#111;font-size:20px;padding:4px 8px">👁</button>
+</div><br>
+<div style="text-align:right;margin-bottom:14px">
+<a href="#" onclick="forgotPassword();return false;" style="color:#0b7a4b;font-weight:bold;text-decoration:none">Forgot Password?</a>
+</div>
 <button class="gold" id="loginBtn" style="width:100%">Login</button>
 <p id="loginMsg" style="color:#e5484d"></p></div>
 
@@ -138,7 +144,6 @@ th{color:#6b7280;font-size:13px}
 <label><input type="checkbox" checked style="width:auto" onchange="toggleCol(5,this.checked)"> Source</label>
 <label><input type="checkbox" checked style="width:auto" onchange="toggleCol(6,this.checked)"> Date</label>
 <p class="muted">Import CSV columns: Name,Mobile,Address,Product,Quantity,Source,Status,Date</p></div>
-
 <div class="box"><h3>Add Lead / Customer</h3><div class="grid">
 <input id="custName" placeholder="Customer Name *">
 <input id="custMobile" placeholder="Mobile Number *">
@@ -149,7 +154,6 @@ th{color:#6b7280;font-size:13px}
 <input id="custDate" type="date"></div><br>
 <textarea id="custAddress" placeholder="Full Address"></textarea><br><br>
 <button class="gold" id="saveBtn">Save Lead</button></div>
-
 <div id="leadBoard" class="board"></div>
 <div id="leadCalendar" class="box" style="display:none"><h3>Calendar View</h3><div id="calendarList"></div></div>
 <div id="leadListBox" class="box" style="display:none"><h3>All Leads</h3>
@@ -161,17 +165,12 @@ th{color:#6b7280;font-size:13px}
 <h1>New Contact</h1>
 <div class="grid2">
 <div class="box"><h3>Contact Details</h3><div class="grid">
-<input id="conFirst" placeholder="First name *">
-<input id="conLast" placeholder="Last name">
-<input id="conCompany" placeholder="Company / Shop name">
-<input id="conMobile" placeholder="Mobile Number *">
-<input id="conEmail" placeholder="Email">
-<input id="conCity" placeholder="City"></div><br>
+<input id="conFirst" placeholder="First name *"><input id="conLast" placeholder="Last name">
+<input id="conCompany" placeholder="Company / Shop name"><input id="conMobile" placeholder="Mobile Number *">
+<input id="conEmail" placeholder="Email"><input id="conCity" placeholder="City"></div><br>
 <textarea id="conAddress" placeholder="Address"></textarea><br><br>
 <button class="gold" onclick="saveContact()">Create Contact</button></div>
-<div class="box"><h3>Summary</h3>
-<p>Owner: <b>Sanjay</b></p><p>Required: First name, Mobile</p>
-<p class="muted">Contact save aadmele kelage list alli barutte.</p></div>
+<div class="box"><h3>Summary</h3><p>Owner: <b>Sanjay</b></p><p>Required: First name, Mobile</p></div>
 </div>
 <div class="box"><h3>Contacts</h3>
 <table><thead><tr><th>Name</th><th>Company</th><th>Mobile</th><th>Email</th><th>City</th><th>Action</th></tr></thead>
@@ -199,10 +198,8 @@ th{color:#6b7280;font-size:13px}
 <section id="billing" class="section">
 <h1>Quotations / Invoices</h1>
 <div class="box"><h3>Create Invoice</h3><div class="grid">
-<input id="invName" placeholder="Customer Name *">
-<input id="invMobile" placeholder="Mobile">
-<input id="invProduct" placeholder="Product">
-<input id="invQty" type="number" placeholder="Quantity">
+<input id="invName" placeholder="Customer Name *"><input id="invMobile" placeholder="Mobile">
+<input id="invProduct" placeholder="Product"><input id="invQty" type="number" placeholder="Quantity">
 <input id="invAmount" type="number" placeholder="Amount ₹ *">
 <select id="invStatus"><option>Not billed</option><option>Quote accepted</option><option>Invoiced</option>
 <option>Part paid</option><option>Overdue</option><option>Follow-up</option><option>Paid</option></select>
@@ -223,8 +220,7 @@ th{color:#6b7280;font-size:13px}
 
 <section id="whatsapp" class="section">
 <h1>WhatsApp</h1><div class="box"><div class="grid">
-<input id="waMobile" placeholder="Mobile Number">
-<input id="waName" placeholder="Customer Name"></div><br>
+<input id="waMobile" placeholder="Mobile Number"><input id="waName" placeholder="Customer Name"></div><br>
 <textarea id="waMsg" rows="5">Hello 🙏 Thank you for contacting AA Probics. Please let us know how we can help you.</textarea><br><br>
 <button class="wa" onclick="sendCustomWhatsApp()">Open WhatsApp</button></div>
 </section>
@@ -256,31 +252,25 @@ th{color:#6b7280;font-size:13px}
 <select id="visitOutcomeFilter" onchange="show()"><option value="">Any outcome</option>
 <option>Delivered</option><option>Payment Collected</option><option>Order Placed</option><option>Interested</option>
 <option>Not Interested</option><option>Call Later</option><option>No Answer</option></select>
-<input id="visitSearch" placeholder="Search customer" oninput="show()">
-</div>
+<input id="visitSearch" placeholder="Search customer" oninput="show()"></div>
 <div class="box"><h3>Add Field Visit</h3><div class="grid">
-<input id="visitCustomer" placeholder="Customer Name *">
-<input id="visitMobile" placeholder="Mobile">
+<input id="visitCustomer" placeholder="Customer Name *"><input id="visitMobile" placeholder="Mobile">
 <select id="visitPurpose"><option>Delivery</option><option>Payment Collection</option><option>Demo</option>
 <option>Follow-up</option><option>Service</option><option>New Customer Visit</option></select>
 <select id="visitOutcome"><option>Delivered</option><option>Payment Collected</option><option>Order Placed</option>
 <option>Interested</option><option>Not Interested</option><option>Call Later</option><option>No Answer</option></select>
-<input id="visitDate" type="date">
-<input id="visitPlace" placeholder="Place / Area"></div><br>
+<input id="visitDate" type="date"><input id="visitPlace" placeholder="Place / Area"></div><br>
 <textarea id="visitNotes" placeholder="Notes"></textarea><br><br>
 <button class="gold" onclick="saveVisit()">Save Visit</button></div>
-
 <div class="cards">
 <div class="card">Visits<br><b id="visitCount">0</b></div>
 <div class="card">Delivered<br><b id="visitDelivered">0</b></div>
 <div class="card">Orders Placed<br><b id="visitOrders">0</b></div>
-<div class="card">Payment Collected<br><b id="visitPayments">0</b></div>
-</div>
+<div class="card">Payment Collected<br><b id="visitPayments">0</b></div></div>
 <div class="box"><h3>Visits</h3>
 <table><thead><tr><th>Customer</th><th>Mobile</th><th>Purpose</th><th>Outcome</th><th>Place</th><th>Date</th><th>Notes</th><th>Action</th></tr></thead>
 <tbody id="visitList"></tbody></table></div>
-<div class="box"><h3>Summary / Map</h3><div id="visitSummary"></div>
-<p class="muted">Map alli place click madidre Google Maps open agutte.</p></div>
+<div class="box"><h3>Summary / Map</h3><div id="visitSummary"></div></div>
 </section>
 
 <section id="reports" class="section">
@@ -288,21 +278,17 @@ th{color:#6b7280;font-size:13px}
 <div class="toolbar">
 <select id="reportDays" onchange="show()"><option value="7">7 days</option><option value="30" selected>30 days</option>
 <option value="91">13 weeks</option><option value="365">12 months</option></select>
-<button class="light" onclick="exportCustomers()">⬇ Download</button>
-<button class="light" onclick="alert('Custom report: date select madi, kelage metrics change agutte')">Custom Reports</button>
-</div>
+<button class="light" onclick="exportCustomers()">⬇ Download</button></div>
 <div class="cards">
 <div class="card">Revenue Won<br><b id="repRevenue">₹0</b></div>
 <div class="card">Deals Won<br><b id="repDeals">0</b></div>
 <div class="card">Win Rate<br><b id="repWin">0%</b></div>
 <div class="card">Avg Deal Size<br><b id="repAvg">₹0</b></div>
 <div class="card">New Leads<br><b id="repLeads">0</b></div>
-<div class="card">Regular<br><b id="repRegular">0</b></div>
-</div>
+<div class="card">Regular<br><b id="repRegular">0</b></div></div>
 <div class="grid2">
 <div class="box"><h3>Revenue / Orders</h3><div id="reportBars"></div></div>
-<div class="box"><h3>Win Rate</h3><div id="winBox"></div></div>
-</div>
+<div class="box"><h3>Win Rate</h3><div id="winBox"></div></div></div>
 </section>
 
 <section id="automation" class="section">
@@ -327,8 +313,7 @@ th{color:#6b7280;font-size:13px}
 <input id="memberName" placeholder="Member Name"><br><br>
 <input id="memberEmail" placeholder="Email"><br><br>
 <select id="memberRole"><option>Owner</option><option>Admin</option><option>Sales</option><option>Staff</option></select><br><br>
-<button class="gold" onclick="addMember()">Add Member</button></div>
-</div>
+<button class="gold" onclick="addMember()">Add Member</button></div></div>
 <div class="box"><h3>Team Members</h3>
 <table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Access</th><th>Status</th><th>Action</th></tr></thead>
 <tbody id="teamList"></tbody></table></div>
@@ -371,14 +356,21 @@ const templates=["Nudge when a lead goes quiet","Remind before a deal's close da
 "Make new deals repeat every year","Renewal call when a deal comes back","Tell managers when a lead says no",
 "Invoice task when a quotation is accepted","Chase an overdue invoice","Task on every deal stage move"];
 
+function togglePassword(){let p=$("loginPass");p.type=p.type=="password"?"text":"password";}
+async function forgotPassword(){
+let email=$("loginEmail").value.trim();
+if(!email)return alert("First nimma Email type madi bro");
+try{await auth.sendPasswordResetEmail(email);
+alert("Password reset link nimma email ge kalsidini ✅ Email check madi");}
+catch(e){alert("Email sari illa athava account illa");}}
+
 function openSection(id,btn){
 document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
 $(id).classList.add("active");
 document.querySelectorAll(".menu button").forEach(b=>b.classList.remove("active"));
 if(btn)btn.classList.add("active");window.scrollTo(0,0);}
 function setLeadView(v){leadView=v;show();}
-function toggleCol(i,showCol){
-document.querySelectorAll("#leadTable tr").forEach(r=>{
+function toggleCol(i,showCol){document.querySelectorAll("#leadTable tr").forEach(r=>{
 if(r.children[i])r.children[i].classList.toggle("hideCol",!showCol);});}
 
 $("loginBtn").onclick=()=>{$("loginMsg").innerText="Logging in...";
@@ -394,8 +386,7 @@ listen("invoices",v=>{invoices=v;show();});
 listen("products",v=>{products=v;show();});
 listen("tasks",v=>{tasks=v;show();});
 listen("visits",v=>{visits=v;show();});
-listen("contacts",v=>{contacts=v;show();});
-});
+listen("contacts",v=>{contacts=v;show();});});
 function listen(name,fn){listeners.push(db.collection(name).orderBy("createdAt","desc")
 .onSnapshot(s=>fn(s.docs.map(d=>({id:d.id,...d.data()}))),e=>alert(name+" error: "+e.message)));}
 function stamp(){return firebase.firestore.FieldValue.serverTimestamp();}
@@ -418,7 +409,6 @@ address:$("conAddress").value.trim(),createdAt:stamp()};
 if(!c.first||!c.mobile)return alert("First name and Mobile are required");
 try{await db.collection("contacts").add(c);alert("Contact Created");}
 catch(e){alert("Save failed: "+e.message);}}
-
 async function saveInvoice(){
 let c={name:$("invName").value.trim(),mobile:$("invMobile").value.trim(),product:$("invProduct").value.trim(),
 qty:$("invQty").value,amount:Number($("invAmount").value||0),status:$("invStatus").value,
@@ -426,14 +416,11 @@ date:$("invDate").value||todayStr(),createdAt:stamp()};
 if(!c.name||!c.amount)return alert("Customer Name and Amount are required");
 try{await db.collection("invoices").add(c);alert("Invoice Saved");}
 catch(e){alert("Save failed: "+e.message);}}
-
 function openProductModal(){$("productModal").style.display="block";}
 function closeProductModal(){$("productModal").style.display="none";}
-$("prodPhoto").onchange=e=>{
-let f=e.target.files[0];if(!f)return;
+$("prodPhoto").onchange=e=>{let f=e.target.files[0];if(!f)return;
 let r=new FileReader();r.onload=()=>{prodPhotoData=r.result;
-$("prodPreview").src=prodPhotoData;$("prodPreview").style.display="block";};
-r.readAsDataURL(f);};
+$("prodPreview").src=prodPhotoData;$("prodPreview").style.display="block";};r.readAsDataURL(f);};
 async function saveProduct(){
 let c={name:$("prodName").value.trim(),desc:$("prodDesc").value.trim(),
 price:Number($("prodPrice").value||0),unit:$("prodUnit").value,category:$("prodCategory").value.trim(),
@@ -442,14 +429,12 @@ photo:prodPhotoData.length<700000?prodPhotoData:"",createdAt:stamp()};
 if(!c.name)return alert("Product Name is required");
 try{await db.collection("products").add(c);closeProductModal();alert("Product Saved");}
 catch(e){alert("Save failed: "+e.message);}}
-
 async function saveTask(){
 let c={title:$("taskTitle").value.trim(),date:$("taskDate").value||todayStr(),
 status:$("taskStatus").value,createdAt:stamp()};
 if(!c.title)return alert("Task is required");
 try{await db.collection("tasks").add(c);$("taskTitle").value="";alert("Task Saved");}
 catch(e){alert("Save failed: "+e.message);}}
-
 async function saveVisit(){
 let c={customer:$("visitCustomer").value.trim(),mobile:$("visitMobile").value.trim(),
 purpose:$("visitPurpose").value,outcome:$("visitOutcome").value,
@@ -458,17 +443,14 @@ notes:$("visitNotes").value.trim(),createdAt:stamp()};
 if(!c.customer)return alert("Customer Name is required");
 try{await db.collection("visits").add(c);alert("Field Visit Saved");}
 catch(e){alert("Save failed: "+e.message);}}
-
 async function updateField(col,id,field,value){
 try{await db.collection(col).doc(id).update({[field]:value});}
 catch(e){alert("Update failed: "+e.message);}}
-async function deleteItem(col,id){
-if(confirm("Delete this item?")){
+async function deleteItem(col,id){if(confirm("Delete this item?")){
 try{await db.collection(col).doc(id).delete();}
 catch(e){alert("Delete failed: "+e.message);}}}
 
 $("topSearch").addEventListener("input",()=>{openSection("leads");setLeadView("list");});
-
 $("importFile").onchange=async e=>{
 let f=e.target.files[0];if(!f)return;
 let text=await f.text(),lines=text.trim().split(/\r?\n/);
@@ -520,8 +502,7 @@ role:$("memberRole").value,status:"Invited"};
 if(!m.name)return alert("Member Name is required");
 team.push(m);localStorage.setItem("aaTeam",JSON.stringify(team));show();alert("Member Added");}
 function deleteMember(i){team.splice(i,1);localStorage.setItem("aaTeam",JSON.stringify(team));show();}
-function toggleAutomation(i){
-let key="aaAuto"+i,on=localStorage.getItem(key)=="1";
+function toggleAutomation(i){let key="aaAuto"+i,on=localStorage.getItem(key)=="1";
 localStorage.setItem(key,on?"0":"1");show();}
 
 function buildRegular(){let map={};
@@ -534,8 +515,7 @@ function bar(label,value,max){let w=max?Math.max(4,value/max*58):4;
 return "<div class='barRow'><div style='width:155px'>"+label+"</div><div class='bar' style='width:"+w+"%'></div><b>"+value+"</b></div>";}
 function diffText(t,y){let d=t-y;
 return "<span class='"+(d>=0?"up":"down")+"'>"+(d>=0?"▲ +":"▼ ")+d+"</span> <span class='muted'>vs yesterday ("+y+")</span>";}
-function withinDays(date,days){
-if(!date)return true;
+function withinDays(date,days){if(!date)return true;
 return (Date.now()-new Date(date).getTime())<=days*86400000;}
 
 function show(){
@@ -544,55 +524,43 @@ let today=todayStr(),yest=new Date(Date.now()-86400000).toISOString().slice(0,10
 let pending=customers.filter(c=>["Pending","In Progress","New"].includes(c.status)).length;
 let delivered=customers.filter(c=>c.status=="Delivered").length;
 let revenue=invoices.filter(c=>c.status=="Paid").reduce((s,c)=>s+Number(c.amount||0),0);
-
 $("todayLeads").innerText=customers.filter(c=>c.date==today).length;
 $("todayLeadsDiff").innerHTML=diffText(customers.filter(c=>c.date==today).length,customers.filter(c=>c.date==yest).length);
 $("todayDelivered").innerText=customers.filter(c=>c.date==today&&c.status=="Delivered").length;
 $("todayDeliveredDiff").innerHTML=diffText(customers.filter(c=>c.date==today&&c.status=="Delivered").length,customers.filter(c=>c.date==yest&&c.status=="Delivered").length);
 $("followDue").innerText=tasks.filter(c=>c.status!="Done").length;
 $("openOrders").innerText=pending;
-$("perfRevenue").innerText="₹"+revenue;
-$("perfDeals").innerText=delivered;
-$("perfLeads").innerText=customers.length;
-$("perfProgress").innerText=pending;
+$("perfRevenue").innerText="₹"+revenue;$("perfDeals").innerText=delivered;
+$("perfLeads").innerText=customers.length;$("perfProgress").innerText=pending;
 $("perfConversion").innerText=(customers.length?Math.round(delivered/customers.length*100):0)+"%";
 $("perfActivities").innerText=customers.length+invoices.length+tasks.length+visits.length;
-
 let max=Math.max(customers.length,pending,delivered,regularCustomers.length,1);
 $("pipeline").innerHTML=bar("New Leads",customers.length,max)+bar("In Progress",pending,max)+bar("Delivered / Won",delivered,max)+bar("Regular ⭐",regularCustomers.length,max);
-
 let sources={};customers.forEach(c=>{let s=c.source||"Other";sources[s]=(sources[s]||0)+1;});
 let smax=Math.max(...Object.values(sources),1);
 $("leadSources").innerHTML=Object.keys(sources).length?Object.entries(sources).map(([k,v])=>bar(k,v,smax)).join(""):"No leads yet";
-
 let todays=tasks.filter(c=>c.date==today);
 $("todayTasks").innerHTML=todays.length?todays.map(c=>"<div class='row'><span>"+(c.status=="Done"?"✅":"⬜")+" "+esc(c.title)+"</span><b>"+esc(c.status)+"</b></div>").join(""):"<p class='muted'>No tasks for today 🎉</p>";
-
 $("recentLeads").innerHTML=customers.length?customers.slice(0,6).map(c=>
 "<div class='row'><span><span class='avatar'>"+esc((c.name||"?")[0].toUpperCase())+"</span><b>"+esc(c.name)+"</b><br><span class='muted'>"+esc(c.mobile)+" • "+esc(c.product)+"</span></span><span class='badge'>"+esc(c.status)+"</span></div>").join(""):"No leads yet";
-
 let activity=[...customers.slice(0,3).map(c=>"👥 New lead: <b>"+esc(c.name)+"</b>"),
 ...invoices.slice(0,2).map(c=>"🧾 Invoice: <b>"+esc(c.name)+"</b> ₹"+esc(c.amount)),
 ...visits.slice(0,2).map(c=>"📍 Visit: <b>"+esc(c.customer)+"</b> - "+esc(c.outcome)),
 ...tasks.slice(0,2).map(c=>"✅ Task: <b>"+esc(c.title)+"</b>")];
 $("recentActivity").innerHTML=activity.length?activity.map(a=>"<div class='row'><span>"+a+"</span></div>").join(""):"No activity yet";
 
-/* Leads views */
 let stageF=$("stageFilter").value;
 let filtered=customers.map((c,i)=>({...c,_i:i})).filter(c=>
 (!stageF||c.status==stageF)&&((c.name||"")+(c.mobile||"")+(c.address||"")).toLowerCase().includes(q));
 $("leadBoard").style.display=leadView=="board"?"grid":"none";
 $("leadCalendar").style.display=leadView=="calendar"?"block":"none";
 $("leadListBox").style.display=leadView=="list"?"block":"none";
-
 $("leadBoard").innerHTML=["New","In Progress","Pending","Delivered"].map(stage=>{
 let list=filtered.filter(c=>c.status==stage);
 return "<div class='column'><h3>"+stage+" ("+list.length+")</h3>"+
 (list.length?list.map(c=>"<div class='leadCard'><b>"+esc(c.name)+"</b><br><span class='muted'>"+esc(c.mobile)+"<br>"+esc(c.product)+" • Qty "+esc(c.qty)+"</span><br><button class='wa' onclick='sendWhatsApp("+c._i+")'>WhatsApp</button></div>").join(""):"<p class='muted'>No leads</p>")+"</div>";}).join("");
-
 $("calendarList").innerHTML=filtered.length?filtered.slice().sort((a,b)=>(a.date||"").localeCompare(b.date||""))
 .map(c=>"<div class='row'><span>📅 <b>"+esc(c.date)+"</b> - "+esc(c.name)+"</span><span class='badge'>"+esc(c.status)+"</span></div>").join(""):"No leads";
-
 $("customerList").innerHTML="";
 filtered.forEach(c=>{
 let count=map[cleanMobile(c.mobile)]?.orders||1,reg=count>=2;
@@ -600,17 +568,14 @@ $("customerList").innerHTML+="<tr class='"+(reg?"regularRow":"")+"'><td><b>"+esc
 ["New","In Progress","Pending","Delivered"].map(s=>"<option "+(c.status==s?"selected":"")+">"+s+"</option>").join("")+
 "</select></td><td><button class='wa' onclick='sendWhatsApp("+c._i+")'>WhatsApp</button><button onclick='sendSMS("+c._i+")'>SMS</button><button class='red' onclick=\"deleteItem('customers','"+c.id+"')\">Delete</button></td></tr>";});
 
-/* Contacts */
 $("contactList").innerHTML=contacts.length?"":"<tr><td colspan='6'>No contacts yet</td></tr>";
 contacts.forEach(c=>{
 $("contactList").innerHTML+="<tr><td><b>"+esc(c.first+" "+(c.last||""))+"</b></td><td>"+esc(c.company)+"</td><td>"+esc(c.mobile)+"</td><td>"+esc(c.email)+"</td><td>"+esc(c.city)+"</td><td><button class='red' onclick=\"deleteItem('contacts','"+c.id+"')\">Delete</button></td></tr>";});
 
-/* Regular */
 $("regularList").innerHTML=regularCustomers.length?"":"<tr><td colspan='7'>No regular customers yet</td></tr>";
 regularCustomers.forEach((c,i)=>{
 $("regularList").innerHTML+="<tr class='regularRow'><td><b>"+esc(c.name)+"</b> <span class='badge'>⭐ REGULAR</span></td><td>"+esc(c.mobile)+"</td><td>"+esc(c.address)+"</td><td>"+c.orders+"</td><td>"+c.totalQty+"</td><td>"+esc(c.product)+"</td><td><button class='wa' onclick='regularWhatsApp("+i+")'>WhatsApp</button></td></tr>";});
 
-/* Payments board */
 let payStages=["Not billed","Quote accepted","Invoiced","Part paid","Overdue","Follow-up","Paid"];
 let payF=$("payFilter").value;
 $("paymentBoard").innerHTML=payStages.filter(s=>!payF||s==payF).map(stage=>{
@@ -618,24 +583,20 @@ let list=invoices.filter(c=>c.status==stage||(stage=="Invoiced"&&c.status=="Unpa
 let total=list.reduce((s,c)=>s+Number(c.amount||0),0);
 return "<div class='column'><h3>"+stage+" ("+list.length+")</h3><p class='muted'>₹"+total+"</p>"+
 (list.length?list.map(c=>"<div class='leadCard'><b>"+esc(c.name)+"</b><br><span class='muted'>"+esc(c.product)+"<br>₹"+esc(c.amount)+" • "+esc(c.date)+"</span></div>").join(""):"<p class='muted'>No payments</p>")+"</div>";}).join("");
-
 $("invoiceList").innerHTML=invoices.length?"":"<tr><td colspan='8'>No invoices yet</td></tr>";
 invoices.forEach(c=>{
 $("invoiceList").innerHTML+="<tr><td>"+esc(c.name)+"</td><td>"+esc(c.mobile)+"</td><td>"+esc(c.product)+"</td><td>"+esc(c.qty)+"</td><td>₹"+esc(c.amount)+"</td><td>"+esc(c.date)+"</td><td><select onchange=\"updateField('invoices','"+c.id+"','status',this.value)\">"+
 payStages.map(s=>"<option "+(c.status==s?"selected":"")+">"+s+"</option>").join("")+
 "</select></td><td><button class='red' onclick=\"deleteItem('invoices','"+c.id+"')\">Delete</button></td></tr>";});
 
-/* Products */
 $("productList").innerHTML=products.length?"":"<tr><td colspan='9'>No products yet</td></tr>";
 products.forEach(c=>{
 $("productList").innerHTML+="<tr><td>"+(c.photo?"<img class='prodImg' src='"+c.photo+"'>":"📦")+"</td><td><b>"+esc(c.name)+"</b></td><td>"+esc(c.desc)+"</td><td>₹"+esc(c.price)+"</td><td>"+esc(c.unit||"pcs")+"</td><td>"+esc(c.category)+"</td><td>"+esc(c.gst||"18%")+"</td><td>"+esc(c.stock)+"</td><td><button class='red' onclick=\"deleteItem('products','"+c.id+"')\">Delete</button></td></tr>";});
 
-/* Tasks */
 $("taskList").innerHTML=tasks.length?"":"<tr><td colspan='4'>No tasks yet</td></tr>";
 tasks.forEach(c=>{
 $("taskList").innerHTML+="<tr><td>"+esc(c.title)+"</td><td>"+esc(c.date)+"</td><td><select onchange=\"updateField('tasks','"+c.id+"','status',this.value)\"><option "+(c.status=="Pending"?"selected":"")+">Pending</option><option "+(c.status=="Done"?"selected":"")+">Done</option></select></td><td><button class='red' onclick=\"deleteItem('tasks','"+c.id+"')\">Delete</button></td></tr>";});
 
-/* Field visits */
 let range=Number($("visitRange").value),pf=$("visitPurposeFilter").value,of=$("visitOutcomeFilter").value,vq=$("visitSearch").value.toLowerCase();
 let vlist=visits.filter(c=>(range==0?c.date==today:withinDays(c.date,range))&&(!pf||c.purpose==pf)&&(!of||c.outcome==of)&&(c.customer||"").toLowerCase().includes(vq));
 $("visitCount").innerText=vlist.length;
@@ -649,28 +610,23 @@ $("visitSummary").innerHTML=bar("Total Visits",vlist.length,Math.max(vlist.lengt
 bar("Delivered",vlist.filter(c=>c.outcome=="Delivered").length,Math.max(vlist.length,1))+
 bar("Order Placed",vlist.filter(c=>c.outcome=="Order Placed").length,Math.max(vlist.length,1));
 
-/* Reports */
 let days=Number($("reportDays").value);
 let rc=customers.filter(c=>withinDays(c.date,days));
 let ri=invoices.filter(c=>withinDays(c.date,days));
 let rDel=rc.filter(c=>c.status=="Delivered").length;
 let rRev=ri.filter(c=>c.status=="Paid").reduce((s,c)=>s+Number(c.amount||0),0);
-$("repRevenue").innerText="₹"+rRev;
-$("repDeals").innerText=rDel;
+$("repRevenue").innerText="₹"+rRev;$("repDeals").innerText=rDel;
 $("repWin").innerText=(rc.length?Math.round(rDel/rc.length*100):0)+"%";
 $("repAvg").innerText="₹"+(rDel?Math.round(rRev/rDel):0);
-$("repLeads").innerText=rc.length;
-$("repRegular").innerText=regularCustomers.length;
+$("repLeads").innerText=rc.length;$("repRegular").innerText=regularCustomers.length;
 $("reportBars").innerHTML=bar("New Leads",rc.length,Math.max(rc.length,1))+
 bar("Delivered",rDel,Math.max(rc.length,1))+bar("Paid Invoices",ri.filter(c=>c.status=="Paid").length,Math.max(ri.length,1));
 $("winBox").innerHTML="<h2>"+(rc.length?Math.round(rDel/rc.length*100):0)+"%</h2><p class='muted'>"+rDel+" won out of "+rc.length+" leads</p>";
 
-/* Automation */
 $("automationList").innerHTML=templates.map((t,i)=>{
 let on=localStorage.getItem("aaAuto"+i)=="1";
 return "<div class='row'><span>⚡ <b>"+t+"</b></span><button class='"+(on?"":"light")+"' onclick='toggleAutomation("+i+")'>"+(on?"Enabled ✅":"Enable")+"</button></div>";}).join("");
 
-/* Team */
 $("teamList").innerHTML=team.map((m,i)=>
 "<tr><td><b>"+esc(m.name)+"</b></td><td>"+esc(m.email)+"</td><td>"+esc(m.role)+"</td><td>All features</td><td><span class='badge'>"+esc(m.status)+"</span></td><td>"+(i?"<button class='red' onclick='deleteMember("+i+")'>Remove</button>":"")+"</td></tr>").join("");
 checkBackup();

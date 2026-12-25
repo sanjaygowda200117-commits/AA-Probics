@@ -11,21 +11,23 @@ input,select,textarea{width:100%;padding:12px;border:1px solid #dfe3e0;border-ra
 #loginBox{max-width:430px;margin:30px auto;background:#fff;padding:24px;border-radius:18px;box-shadow:0 10px 30px #0002}
 #loginBox img{width:100%;border-radius:14px;margin-bottom:15px}
 #app{display:none}.layout{display:flex;min-height:100vh}
-.sidebar{width:240px;background:#fff;border-right:1px solid #e5e8e6;padding:18px;position:fixed;top:0;bottom:0;overflow:auto}
+.sidebar{width:245px;background:#fff;border-right:1px solid #e5e8e6;padding:18px;position:fixed;top:0;bottom:0;overflow:auto}
 .sidebar img{width:100%;border-radius:12px}
-.logo{font-size:21px;font-weight:800;margin-top:10px}.sub{color:#6b7280;font-size:13px;margin-bottom:16px}
-.menu button{display:block;width:100%;text-align:left;background:transparent;color:#374151;padding:12px;margin:3px 0}
+.logo{font-size:21px;font-weight:800;margin-top:10px}.sub{color:#6b7280;font-size:13px;margin-bottom:14px}
+.menu button{display:block;width:100%;text-align:left;background:transparent;color:#374151;padding:11px;margin:2px 0}
 .menu button:hover,.menu button.active{background:#e9f6ef;color:#0b7a4b}
-.main{margin-left:240px;width:calc(100% - 240px);padding:20px 26px}
+.menu h4{color:#9ca3af;margin:16px 8px 5px;font-size:12px;text-transform:uppercase}
+.main{margin-left:245px;width:calc(100% - 245px);padding:20px 26px}
 .top{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #e5e8e6;border-radius:14px;padding:12px;margin-bottom:20px}
 .top input{flex:1;border:0;background:#f3f4f3}
 h1{font-size:30px;margin:4px 0}.muted{color:#6b7280}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:16px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px;margin:16px 0}
 .card,.box{background:#fff;border:1px solid #e5e8e6;border-radius:16px;padding:18px;box-shadow:0 2px 8px #00000008}
-.card b{font-size:28px}.up{color:#0b7a4b;font-weight:bold}.down{color:#e5484d;font-weight:bold}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.card b{font-size:27px}.up{color:#0b7a4b;font-weight:bold}.down{color:#e5484d;font-weight:bold}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .box{margin:16px 0;overflow:auto}
-table{width:100%;border-collapse:collapse;margin-top:12px;min-width:720px}
+table{width:100%;border-collapse:collapse;margin-top:12px;min-width:760px}
 th,td{padding:11px;border-bottom:1px solid #edf0ee;text-align:left;vertical-align:top}
 th{color:#6b7280;font-size:13px}
 .section{display:none}.section.active{display:block}
@@ -33,10 +35,19 @@ th{color:#6b7280;font-size:13px}
 .regularRow{background:#fffbeb}
 .barRow{display:flex;align-items:center;gap:10px;margin:11px 0}
 .bar{height:22px;background:#0b7a4b;border-radius:6px;min-width:4px}
-.row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #edf0ee}
+.row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #edf0ee;align-items:center}
 .avatar{width:38px;height:38px;border-radius:50%;background:#dff3e8;color:#0b7a4b;display:inline-flex;align-items:center;justify-content:center;font-weight:bold;margin-right:9px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.toolbar select,.toolbar input{width:auto}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.column{background:#f1f4f2;border-radius:14px;padding:12px;min-height:180px}
+.leadCard{background:#fff;border:1px solid #e5e8e6;border-radius:12px;padding:13px;margin:10px 0}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:20;padding:18px;overflow:auto}
+.modalBox{background:#fff;max-width:620px;margin:25px auto;border-radius:18px;padding:22px}
+.prodImg{width:54px;height:54px;object-fit:cover;border-radius:10px;background:#eef2f0}
+.hideCol{display:none!important}
 @media(max-width:850px){
-.sidebar{width:74px;padding:10px}.sidebar img,.logo,.sub,.menu span{display:none}
+.sidebar{width:74px;padding:10px}.sidebar img,.logo,.sub,.menu span,.menu h4{display:none}
 .main{margin-left:74px;width:calc(100% - 74px);padding:12px}
 .menu button{text-align:center;font-size:20px}.grid2{grid-template-columns:1fr}
 }
@@ -55,111 +66,175 @@ th{color:#6b7280;font-size:13px}
 <div class="logo">AA Probics</div><div class="sub">Business Dashboard</div>
 <div class="menu">
 <button class="active" onclick="openSection('home',this)">🏠 <span>Home</span></button>
-<button onclick="openSection('customers',this)">👥 <span>Customers / Leads</span></button>
+<h4>CRM</h4>
+<button onclick="openSection('leads',this)">👥 <span>Leads</span></button>
+<button onclick="openSection('contacts',this)">📇 <span>Contacts</span></button>
 <button onclick="openSection('regular',this)">⭐ <span>Regular Customers</span></button>
-<button onclick="openSection('billing',this)">🧾 <span>Billing / Invoices</span></button>
+<button onclick="openSection('payments',this)">💳 <span>Payments</span></button>
+<h4>Billing</h4>
+<button onclick="openSection('billing',this)">🧾 <span>Quotations / Invoices</span></button>
 <button onclick="openSection('products',this)">📦 <span>Products & Stock</span></button>
-<button onclick="openSection('tasks',this)">✅ <span>Tasks</span></button>
-<button onclick="openSection('reports',this)">📊 <span>Reports</span></button>
+<h4>Communications</h4>
 <button onclick="openSection('whatsapp',this)">💬 <span>WhatsApp</span></button>
-<button onclick="openSection('settings',this)">⚙️ <span>Settings</span></button>
+<button onclick="openSection('sequences',this)">🔁 <span>Sequences</span></button>
+<h4>Work</h4>
+<button onclick="openSection('tasks',this)">✅ <span>Tasks</span></button>
+<button onclick="openSection('visits',this)">📍 <span>Field Visits</span></button>
+<button onclick="openSection('reports',this)">📊 <span>Reports</span></button>
+<h4>Admin</h4>
+<button onclick="openSection('automation',this)">⚡ <span>Automation</span></button>
+<button onclick="openSection('settings',this)">⚙️ <span>Settings / Team</span></button>
 <button onclick="auth.signOut()">🚪 <span>Logout</span></button>
 </div></aside>
 
 <main class="main">
 <div class="top">
 <input id="topSearch" placeholder="🔍 Search customers, mobile, address...">
-<button class="gold" onclick="openSection('customers')">+ Add Customer</button>
-<button class="light" onclick="downloadBackup()">Backup</button>
+<button class="gold" onclick="openSection('leads');document.getElementById('custName').focus()">+ Add Lead</button>
+<button class="light" onclick="exportCustomers()">Export</button>
 </div>
 
 <section id="home" class="section active">
-<h1>Good day, Sanjay 👋</h1>
-<p class="muted">Here's what's happening at AA Probics today.</p>
-
-<div class="box"><h3>Today vs Yesterday</h3>
-<div class="cards">
+<h1>Good day, Sanjay 👋</h1><p class="muted">Here's what's happening at AA Probics today.</p>
+<div class="box"><h3>Today vs Yesterday</h3><div class="cards">
 <div class="card">New Leads<br><b id="todayLeads">0</b><div id="todayLeadsDiff"></div></div>
-<div class="card">Orders Delivered<br><b id="todayDelivered">0</b><div id="todayDeliveredDiff"></div></div>
+<div class="card">Delivered<br><b id="todayDelivered">0</b><div id="todayDeliveredDiff"></div></div>
 <div class="card">Follow-ups Due<br><b id="followDue">0</b><div class="muted">Pending tasks</div></div>
 <div class="card">Open Orders<br><b id="openOrders">0</b><div class="muted">Pending delivery</div></div>
 </div></div>
-
 <div class="grid2">
-<div class="box"><h3>Today's Tasks</h3><div id="todayTasks"></div>
-<button onclick="openSection('tasks')">View All Tasks</button></div>
+<div class="box"><h3>Today's Tasks</h3><div id="todayTasks"></div></div>
 <div class="box"><h3>Pipeline</h3><div id="pipeline"></div></div>
 </div>
-
-<div class="box"><h3>Performance</h3>
-<div class="cards">
+<div class="box"><h3>Performance</h3><div class="cards">
 <div class="card">Revenue Won<br><b id="perfRevenue">₹0</b></div>
 <div class="card">Deals Won<br><b id="perfDeals">0</b></div>
 <div class="card">New Leads<br><b id="perfLeads">0</b></div>
-<div class="card">Leads in Progress<br><b id="perfProgress">0</b></div>
-<div class="card">Conversion Rate<br><b id="perfConversion">0%</b></div>
-<div class="card">Activities Logged<br><b id="perfActivities">0</b></div>
+<div class="card">In Progress<br><b id="perfProgress">0</b></div>
+<div class="card">Conversion<br><b id="perfConversion">0%</b></div>
+<div class="card">Activities<br><b id="perfActivities">0</b></div>
 </div></div>
-
 <div class="grid2">
 <div class="box"><h3>Lead Sources</h3><div id="leadSources"></div></div>
 <div class="box"><h3>Recent Activity</h3><div id="recentActivity"></div></div>
 </div>
-
 <div class="box"><h3>Recent Leads</h3><div id="recentLeads"></div></div>
 </section>
 
-<section id="customers" class="section">
-<h1>Customers / Leads</h1>
-<div class="box"><h3>Add Customer</h3>
-<div class="grid">
-<input id="custName" placeholder="Customer Name">
-<input id="custMobile" placeholder="Mobile Number">
+<section id="leads" class="section">
+<h1>Leads</h1>
+<div class="toolbar">
+<button class="light" onclick="document.getElementById('importFile').click()">⬆ Import</button>
+<input type="file" id="importFile" accept=".csv" style="display:none">
+<button class="light" onclick="exportCustomers()">⬇ Export</button>
+<button class="gold" onclick="document.getElementById('custName').focus()">+ Add Lead</button>
+<select id="stageFilter" onchange="show()"><option value="">All stages</option><option>New</option><option>In Progress</option><option>Pending</option><option>Delivered</option></select>
+<button class="light" onclick="setLeadView('board')">▦ Board</button>
+<button class="light" onclick="setLeadView('calendar')">📅 Calendar</button>
+<button class="light" onclick="setLeadView('list')">☰ List</button>
+</div>
+<div class="box"><b>Columns:</b>
+<label><input type="checkbox" checked style="width:auto" onchange="toggleCol(2,this.checked)"> Address</label>
+<label><input type="checkbox" checked style="width:auto" onchange="toggleCol(5,this.checked)"> Source</label>
+<label><input type="checkbox" checked style="width:auto" onchange="toggleCol(6,this.checked)"> Date</label>
+<p class="muted">Import CSV columns: Name,Mobile,Address,Product,Quantity,Source,Status,Date</p></div>
+
+<div class="box"><h3>Add Lead / Customer</h3><div class="grid">
+<input id="custName" placeholder="Customer Name *">
+<input id="custMobile" placeholder="Mobile Number *">
 <input id="custProduct" placeholder="Product Name">
 <input id="custQty" type="number" placeholder="Quantity">
-<select id="custStatus"><option>Pending</option><option>Delivered</option></select>
+<select id="custStatus"><option>New</option><option>In Progress</option><option>Pending</option><option>Delivered</option></select>
 <select id="custSource"><option>WhatsApp</option><option>Website</option><option>Phone Call</option><option>Walk-in</option><option>Referral</option><option>Other</option></select>
-<input id="custDate" type="date">
-</div><br><textarea id="custAddress" placeholder="Full Address"></textarea><br><br>
-<button class="gold" id="saveBtn">Save Customer</button></div>
+<input id="custDate" type="date"></div><br>
+<textarea id="custAddress" placeholder="Full Address"></textarea><br><br>
+<button class="gold" id="saveBtn">Save Lead</button></div>
 
-<div class="box"><h3>All Customers</h3>
-<table><thead><tr><th>Name</th><th>Mobile</th><th>Address</th><th>Product</th><th>Qty</th><th>Source</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+<div id="leadBoard" class="board"></div>
+<div id="leadCalendar" class="box" style="display:none"><h3>Calendar View</h3><div id="calendarList"></div></div>
+<div id="leadListBox" class="box" style="display:none"><h3>All Leads</h3>
+<table id="leadTable"><thead><tr><th>Name</th><th>Mobile</th><th>Address</th><th>Product</th><th>Qty</th><th>Source</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
 <tbody id="customerList"></tbody></table></div>
+</section>
+
+<section id="contacts" class="section">
+<h1>New Contact</h1>
+<div class="grid2">
+<div class="box"><h3>Contact Details</h3><div class="grid">
+<input id="conFirst" placeholder="First name *">
+<input id="conLast" placeholder="Last name">
+<input id="conCompany" placeholder="Company / Shop name">
+<input id="conMobile" placeholder="Mobile Number *">
+<input id="conEmail" placeholder="Email">
+<input id="conCity" placeholder="City"></div><br>
+<textarea id="conAddress" placeholder="Address"></textarea><br><br>
+<button class="gold" onclick="saveContact()">Create Contact</button></div>
+<div class="box"><h3>Summary</h3>
+<p>Owner: <b>Sanjay</b></p><p>Required: First name, Mobile</p>
+<p class="muted">Contact save aadmele kelage list alli barutte.</p></div>
+</div>
+<div class="box"><h3>Contacts</h3>
+<table><thead><tr><th>Name</th><th>Company</th><th>Mobile</th><th>Email</th><th>City</th><th>Action</th></tr></thead>
+<tbody id="contactList"></tbody></table></div>
 </section>
 
 <section id="regular" class="section">
 <h1>Regular Customers ⭐</h1>
-<div class="box"><button class="gold" onclick="downloadRegular()">Download Regular File</button>
+<div class="box"><button class="gold" onclick="downloadRegular()">⬇ Export Regular</button>
 <table><thead><tr><th>Name</th><th>Mobile</th><th>Address</th><th>Orders</th><th>Total Qty</th><th>Last Product</th><th>Action</th></tr></thead>
 <tbody id="regularList"></tbody></table></div>
 </section>
 
+<section id="payments" class="section">
+<h1>Payments</h1>
+<div class="toolbar">
+<button class="light" onclick="openSection('billing')">+ Add Payment / Invoice</button>
+<button class="light" onclick="downloadInvoices()">⬇ Export</button>
+<select id="payFilter" onchange="show()"><option value="">All stages</option>
+<option>Not billed</option><option>Quote accepted</option><option>Invoiced</option><option>Part paid</option>
+<option>Overdue</option><option>Follow-up</option><option>Paid</option></select></div>
+<div id="paymentBoard" class="board"></div>
+</section>
+
 <section id="billing" class="section">
-<h1>Billing / Invoices</h1>
+<h1>Quotations / Invoices</h1>
 <div class="box"><h3>Create Invoice</h3><div class="grid">
-<input id="invName" placeholder="Customer Name"><input id="invMobile" placeholder="Mobile">
-<input id="invProduct" placeholder="Product"><input id="invQty" type="number" placeholder="Quantity">
-<input id="invAmount" type="number" placeholder="Amount ₹">
-<select id="invStatus"><option>Unpaid</option><option>Paid</option></select>
+<input id="invName" placeholder="Customer Name *">
+<input id="invMobile" placeholder="Mobile">
+<input id="invProduct" placeholder="Product">
+<input id="invQty" type="number" placeholder="Quantity">
+<input id="invAmount" type="number" placeholder="Amount ₹ *">
+<select id="invStatus"><option>Not billed</option><option>Quote accepted</option><option>Invoiced</option>
+<option>Part paid</option><option>Overdue</option><option>Follow-up</option><option>Paid</option></select>
 <input id="invDate" type="date"></div><br>
 <button class="gold" onclick="saveInvoice()">Save Invoice</button>
-<button class="light" onclick="downloadInvoices()">Download File</button></div>
+<button class="light" onclick="downloadInvoices()">⬇ Export</button></div>
 <div class="box"><h3>Invoices</h3>
-<table><thead><tr><th>Customer</th><th>Mobile</th><th>Product</th><th>Qty</th><th>Amount</th><th>Date</th><th>Payment</th><th>Action</th></tr></thead>
+<table><thead><tr><th>Customer</th><th>Mobile</th><th>Product</th><th>Qty</th><th>Amount</th><th>Date</th><th>Stage</th><th>Action</th></tr></thead>
 <tbody id="invoiceList"></tbody></table></div>
 </section>
 
 <section id="products" class="section">
 <h1>Products & Stock</h1>
-<div class="box"><h3>Add Product</h3><div class="grid">
-<input id="prodName" placeholder="Product Name">
-<input id="prodPrice" type="number" placeholder="Price ₹">
-<input id="prodStock" type="number" placeholder="Stock Quantity"></div><br>
-<button class="gold" onclick="saveProduct()">Save Product</button></div>
-<div class="box"><table><thead><tr><th>Product</th><th>Price</th><th>Stock</th><th>Action</th></tr></thead>
+<div class="toolbar"><button class="gold" onclick="openProductModal()">+ Add Product</button></div>
+<div class="box"><table><thead><tr><th>Photo</th><th>Product</th><th>Description</th><th>Price</th><th>Unit</th><th>Category</th><th>GST</th><th>Stock</th><th>Action</th></tr></thead>
 <tbody id="productList"></tbody></table></div>
 </section>
+
+<section id="whatsapp" class="section">
+<h1>WhatsApp</h1><div class="box"><div class="grid">
+<input id="waMobile" placeholder="Mobile Number">
+<input id="waName" placeholder="Customer Name"></div><br>
+<textarea id="waMsg" rows="5">Hello 🙏 Thank you for contacting AA Probics. Please let us know how we can help you.</textarea><br><br>
+<button class="wa" onclick="sendCustomWhatsApp()">Open WhatsApp</button></div>
+</section>
+
+<section id="sequences" class="section">
+<h1>Sequences</h1><div class="box">
+<div class="row"><span><b>New Lead Welcome</b><br><span class="muted">Day 0 WhatsApp, Day 2 Follow-up, Day 5 Offer</span></span><button onclick="alert('Sequence saved')">Use</button></div>
+<div class="row"><span><b>Payment Reminder</b><br><span class="muted">Due date, +3 days, +7 days</span></span><button onclick="alert('Sequence saved')">Use</button></div>
+<div class="row"><span><b>Regular Customer Offer</b><br><span class="muted">Monthly offer message</span></span><button onclick="alert('Sequence saved')">Use</button></div>
+</div></section>
 
 <section id="tasks" class="section">
 <h1>Tasks</h1>
@@ -172,37 +247,111 @@ th{color:#6b7280;font-size:13px}
 <tbody id="taskList"></tbody></table></div>
 </section>
 
-<section id="reports" class="section">
-<h1>Reports</h1>
-<div class="cards">
-<div class="card">Orders<br><b id="repOrders">0</b></div>
-<div class="card">Regular<br><b id="repRegular">0</b></div>
-<div class="card">Revenue<br><b id="repRevenue">₹0</b></div>
-<div class="card">Unpaid<br><b id="repUnpaid">₹0</b></div>
-<div class="card">Products<br><b id="repProducts">0</b></div>
-<div class="card">Stock<br><b id="repStock">0</b></div>
+<section id="visits" class="section">
+<h1>Field Visits</h1>
+<div class="toolbar">
+<select id="visitRange" onchange="show()"><option value="0">Today</option><option value="7">7 days</option><option value="30">30 days</option><option value="9999">Custom / All</option></select>
+<select id="visitPurposeFilter" onchange="show()"><option value="">Any purpose</option>
+<option>Delivery</option><option>Payment Collection</option><option>Demo</option><option>Follow-up</option><option>Service</option><option>New Customer Visit</option></select>
+<select id="visitOutcomeFilter" onchange="show()"><option value="">Any outcome</option>
+<option>Delivered</option><option>Payment Collected</option><option>Order Placed</option><option>Interested</option>
+<option>Not Interested</option><option>Call Later</option><option>No Answer</option></select>
+<input id="visitSearch" placeholder="Search customer" oninput="show()">
 </div>
-<div class="box"><h3>Order Status</h3><div id="reportBars"></div></div>
+<div class="box"><h3>Add Field Visit</h3><div class="grid">
+<input id="visitCustomer" placeholder="Customer Name *">
+<input id="visitMobile" placeholder="Mobile">
+<select id="visitPurpose"><option>Delivery</option><option>Payment Collection</option><option>Demo</option>
+<option>Follow-up</option><option>Service</option><option>New Customer Visit</option></select>
+<select id="visitOutcome"><option>Delivered</option><option>Payment Collected</option><option>Order Placed</option>
+<option>Interested</option><option>Not Interested</option><option>Call Later</option><option>No Answer</option></select>
+<input id="visitDate" type="date">
+<input id="visitPlace" placeholder="Place / Area"></div><br>
+<textarea id="visitNotes" placeholder="Notes"></textarea><br><br>
+<button class="gold" onclick="saveVisit()">Save Visit</button></div>
+
+<div class="cards">
+<div class="card">Visits<br><b id="visitCount">0</b></div>
+<div class="card">Delivered<br><b id="visitDelivered">0</b></div>
+<div class="card">Orders Placed<br><b id="visitOrders">0</b></div>
+<div class="card">Payment Collected<br><b id="visitPayments">0</b></div>
+</div>
+<div class="box"><h3>Visits</h3>
+<table><thead><tr><th>Customer</th><th>Mobile</th><th>Purpose</th><th>Outcome</th><th>Place</th><th>Date</th><th>Notes</th><th>Action</th></tr></thead>
+<tbody id="visitList"></tbody></table></div>
+<div class="box"><h3>Summary / Map</h3><div id="visitSummary"></div>
+<p class="muted">Map alli place click madidre Google Maps open agutte.</p></div>
 </section>
 
-<section id="whatsapp" class="section">
-<h1>WhatsApp</h1>
-<div class="box"><div class="grid">
-<input id="waMobile" placeholder="Mobile Number">
-<input id="waName" placeholder="Customer Name"></div><br>
-<textarea id="waMsg" rows="5">Hello 🙏 Thank you for contacting AA Probics. Please let us know how we can help you.</textarea><br><br>
-<button class="wa" onclick="sendCustomWhatsApp()">Open WhatsApp</button></div>
+<section id="reports" class="section">
+<h1>Reports</h1>
+<div class="toolbar">
+<select id="reportDays" onchange="show()"><option value="7">7 days</option><option value="30" selected>30 days</option>
+<option value="91">13 weeks</option><option value="365">12 months</option></select>
+<button class="light" onclick="exportCustomers()">⬇ Download</button>
+<button class="light" onclick="alert('Custom report: date select madi, kelage metrics change agutte')">Custom Reports</button>
+</div>
+<div class="cards">
+<div class="card">Revenue Won<br><b id="repRevenue">₹0</b></div>
+<div class="card">Deals Won<br><b id="repDeals">0</b></div>
+<div class="card">Win Rate<br><b id="repWin">0%</b></div>
+<div class="card">Avg Deal Size<br><b id="repAvg">₹0</b></div>
+<div class="card">New Leads<br><b id="repLeads">0</b></div>
+<div class="card">Regular<br><b id="repRegular">0</b></div>
+</div>
+<div class="grid2">
+<div class="box"><h3>Revenue / Orders</h3><div id="reportBars"></div></div>
+<div class="box"><h3>Win Rate</h3><div id="winBox"></div></div>
+</div>
+</section>
+
+<section id="automation" class="section">
+<h1>Automation</h1>
+<div class="toolbar"><button class="gold" onclick="alert('Template select madi enable madi')">+ New Workflow</button></div>
+<div class="box"><h3>Start from a Template</h3><div id="automationList"></div></div>
 </section>
 
 <section id="settings" class="section">
-<h1>Settings</h1>
-<div class="box"><p>Last Backup: <b id="lastBackup">Never</b></p>
-<button class="gold" onclick="downloadBackup()">Download Customers</button>
-<button class="light" onclick="downloadRegular()">Download Regular</button>
-<button class="light" onclick="downloadInvoices()">Download Invoices</button></div>
+<h1>Settings / Team</h1>
+<div class="grid2">
+<div class="box"><h3>Settings</h3>
+<div class="row"><span>Workspace</span><b>AA Probics</b></div>
+<div class="row"><span>Customer Follow-up</span><b>On</b></div>
+<div class="row"><span>Working Hours</span><b>9 AM - 7 PM</b></div>
+<div class="row"><span>WhatsApp</span><b>Connected</b></div>
+<div class="row"><span>Last Backup</span><b id="lastBackup">Never</b></div><br>
+<button class="gold" onclick="exportCustomers()">Download Backup</button>
+<button class="light" onclick="downloadRegular()">Regular File</button>
+<button class="light" onclick="downloadInvoices()">Invoices File</button></div>
+<div class="box"><h3>Add Member</h3>
+<input id="memberName" placeholder="Member Name"><br><br>
+<input id="memberEmail" placeholder="Email"><br><br>
+<select id="memberRole"><option>Owner</option><option>Admin</option><option>Sales</option><option>Staff</option></select><br><br>
+<button class="gold" onclick="addMember()">Add Member</button></div>
+</div>
+<div class="box"><h3>Team Members</h3>
+<table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Access</th><th>Status</th><th>Action</th></tr></thead>
+<tbody id="teamList"></tbody></table></div>
 </section>
 
 </main></div></div>
+
+<div id="productModal" class="modal"><div class="modalBox">
+<h2>Add Product</h2>
+<label>Photo</label><input type="file" id="prodPhoto" accept="image/*"><br>
+<img id="prodPreview" class="prodImg" style="display:none"><br><br>
+<input id="prodName" placeholder="Product Name *"><br><br>
+<textarea id="prodDesc" placeholder="Description"></textarea><br><br>
+<div class="grid">
+<input id="prodPrice" type="number" placeholder="Price ₹">
+<select id="prodUnit"><option>pcs</option><option>kg</option><option>litre</option><option>box</option><option>packet</option></select>
+<input id="prodCategory" placeholder="Category">
+<input id="prodStock" type="number" placeholder="Stock Quantity">
+<select id="prodGst"><option>0%</option><option>5%</option><option>12%</option><option selected>18%</option><option>28%</option><option>Custom</option></select>
+</div><br>
+<button class="gold" onclick="saveProduct()">Save Product</button>
+<button class="light" onclick="closeProductModal()">Cancel</button>
+</div></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -211,21 +360,30 @@ th{color:#6b7280;font-size:13px}
 firebase.initializeApp({
 apiKey:"AIzaSyCKAKTuKHi5nT6xRKSdMDw7nNlJ_2MOXsM",
 authDomain:"aa-probics.firebaseapp.com",projectId:"aa-probics",
-storageBucket:"aa-probics.firebasestorage.app",
-messagingSenderId:"217175609655",
+storageBucket:"aa-probics.firebasestorage.app",messagingSenderId:"217175609655",
 appId:"1:217175609655:web:25542fd669d9ca7f9c4ab2"});
 const auth=firebase.auth(),db=firebase.firestore(),$=id=>document.getElementById(id);
-let customers=[],regularCustomers=[],invoices=[],products=[],tasks=[],listeners=[];
+let customers=[],regularCustomers=[],invoices=[],products=[],tasks=[],visits=[],contacts=[],listeners=[];
+let leadView="board",prodPhotoData="";
+let team=JSON.parse(localStorage.getItem("aaTeam")||'[{"name":"Sanjay","email":"","role":"Owner","status":"Active"}]');
+const templates=["Nudge when a lead goes quiet","Remind before a deal's close date","Flag deals stuck in a stage",
+"Follow up on new leads","Alert when a lead reaches a stage","Watch high-value deals",
+"Make new deals repeat every year","Renewal call when a deal comes back","Tell managers when a lead says no",
+"Invoice task when a quotation is accepted","Chase an overdue invoice","Task on every deal stage move"];
 
 function openSection(id,btn){
 document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
 $(id).classList.add("active");
 document.querySelectorAll(".menu button").forEach(b=>b.classList.remove("active"));
-if(btn)btn.classList.add("active");window.scrollTo(0,0);
-}
-$("loginBtn").onclick=()=>{ $("loginMsg").innerText="Logging in...";
+if(btn)btn.classList.add("active");window.scrollTo(0,0);}
+function setLeadView(v){leadView=v;show();}
+function toggleCol(i,showCol){
+document.querySelectorAll("#leadTable tr").forEach(r=>{
+if(r.children[i])r.children[i].classList.toggle("hideCol",!showCol);});}
+
+$("loginBtn").onclick=()=>{$("loginMsg").innerText="Logging in...";
 auth.signInWithEmailAndPassword($("loginEmail").value.trim(),$("loginPass").value)
-.catch(()=>$("loginMsg").innerText="Wrong email or password"); };
+.catch(()=>$("loginMsg").innerText="Wrong email or password");};
 
 auth.onAuthStateChanged(user=>{
 listeners.forEach(u=>u());listeners=[];
@@ -235,40 +393,72 @@ listen("customers",v=>{customers=v;show();});
 listen("invoices",v=>{invoices=v;show();});
 listen("products",v=>{products=v;show();});
 listen("tasks",v=>{tasks=v;show();});
+listen("visits",v=>{visits=v;show();});
+listen("contacts",v=>{contacts=v;show();});
 });
 function listen(name,fn){listeners.push(db.collection(name).orderBy("createdAt","desc")
 .onSnapshot(s=>fn(s.docs.map(d=>({id:d.id,...d.data()}))),e=>alert(name+" error: "+e.message)));}
 function stamp(){return firebase.firestore.FieldValue.serverTimestamp();}
+function todayStr(){return new Date().toISOString().slice(0,10);}
 
 $("saveBtn").onclick=async()=>{
 let c={name:$("custName").value.trim(),mobile:$("custMobile").value.trim(),
 product:$("custProduct").value.trim(),qty:$("custQty").value,status:$("custStatus").value,
-source:$("custSource").value,date:$("custDate").value||new Date().toISOString().slice(0,10),
+source:$("custSource").value,date:$("custDate").value||todayStr(),
 address:$("custAddress").value.trim(),createdAt:stamp()};
 if(!c.name||!c.mobile)return alert("Name and Mobile Number are required");
 try{await db.collection("customers").add(c);
 ["custName","custMobile","custProduct","custQty","custDate","custAddress"].forEach(id=>$(id).value="");
-alert("Customer Saved");}catch(e){alert("Save failed: "+e.message);}};
+alert("Lead Saved");}catch(e){alert("Save failed: "+e.message);}};
+
+async function saveContact(){
+let c={first:$("conFirst").value.trim(),last:$("conLast").value.trim(),company:$("conCompany").value.trim(),
+mobile:$("conMobile").value.trim(),email:$("conEmail").value.trim(),city:$("conCity").value.trim(),
+address:$("conAddress").value.trim(),createdAt:stamp()};
+if(!c.first||!c.mobile)return alert("First name and Mobile are required");
+try{await db.collection("contacts").add(c);alert("Contact Created");}
+catch(e){alert("Save failed: "+e.message);}}
 
 async function saveInvoice(){
 let c={name:$("invName").value.trim(),mobile:$("invMobile").value.trim(),product:$("invProduct").value.trim(),
 qty:$("invQty").value,amount:Number($("invAmount").value||0),status:$("invStatus").value,
-date:$("invDate").value||new Date().toISOString().slice(0,10),createdAt:stamp()};
+date:$("invDate").value||todayStr(),createdAt:stamp()};
 if(!c.name||!c.amount)return alert("Customer Name and Amount are required");
 try{await db.collection("invoices").add(c);alert("Invoice Saved");}
 catch(e){alert("Save failed: "+e.message);}}
+
+function openProductModal(){$("productModal").style.display="block";}
+function closeProductModal(){$("productModal").style.display="none";}
+$("prodPhoto").onchange=e=>{
+let f=e.target.files[0];if(!f)return;
+let r=new FileReader();r.onload=()=>{prodPhotoData=r.result;
+$("prodPreview").src=prodPhotoData;$("prodPreview").style.display="block";};
+r.readAsDataURL(f);};
 async function saveProduct(){
-let c={name:$("prodName").value.trim(),price:Number($("prodPrice").value||0),
-stock:Number($("prodStock").value||0),createdAt:stamp()};
+let c={name:$("prodName").value.trim(),desc:$("prodDesc").value.trim(),
+price:Number($("prodPrice").value||0),unit:$("prodUnit").value,category:$("prodCategory").value.trim(),
+stock:Number($("prodStock").value||0),gst:$("prodGst").value,
+photo:prodPhotoData.length<700000?prodPhotoData:"",createdAt:stamp()};
 if(!c.name)return alert("Product Name is required");
-try{await db.collection("products").add(c);alert("Product Saved");}
+try{await db.collection("products").add(c);closeProductModal();alert("Product Saved");}
 catch(e){alert("Save failed: "+e.message);}}
+
 async function saveTask(){
-let c={title:$("taskTitle").value.trim(),date:$("taskDate").value||new Date().toISOString().slice(0,10),
+let c={title:$("taskTitle").value.trim(),date:$("taskDate").value||todayStr(),
 status:$("taskStatus").value,createdAt:stamp()};
 if(!c.title)return alert("Task is required");
 try{await db.collection("tasks").add(c);$("taskTitle").value="";alert("Task Saved");}
 catch(e){alert("Save failed: "+e.message);}}
+
+async function saveVisit(){
+let c={customer:$("visitCustomer").value.trim(),mobile:$("visitMobile").value.trim(),
+purpose:$("visitPurpose").value,outcome:$("visitOutcome").value,
+date:$("visitDate").value||todayStr(),place:$("visitPlace").value.trim(),
+notes:$("visitNotes").value.trim(),createdAt:stamp()};
+if(!c.customer)return alert("Customer Name is required");
+try{await db.collection("visits").add(c);alert("Field Visit Saved");}
+catch(e){alert("Save failed: "+e.message);}}
+
 async function updateField(col,id,field,value){
 try{await db.collection(col).doc(id).update({[field]:value});}
 catch(e){alert("Update failed: "+e.message);}}
@@ -277,7 +467,21 @@ if(confirm("Delete this item?")){
 try{await db.collection(col).doc(id).delete();}
 catch(e){alert("Delete failed: "+e.message);}}}
 
-$("topSearch").addEventListener("input",()=>{openSection("customers");show();});
+$("topSearch").addEventListener("input",()=>{openSection("leads");setLeadView("list");});
+
+$("importFile").onchange=async e=>{
+let f=e.target.files[0];if(!f)return;
+let text=await f.text(),lines=text.trim().split(/\r?\n/);
+if(lines.length<2)return alert("CSV alli data illa");
+let count=0;
+for(let i=1;i<lines.length;i++){
+let p=lines[i].split(",").map(x=>x.trim().replace(/^"|"$/g,""));
+if(!p[0]||!p[1])continue;
+await db.collection("customers").add({name:p[0],mobile:p[1],address:p[2]||"",
+product:p[3]||"",qty:p[4]||"",source:p[5]||"Other",status:p[6]||"New",
+date:p[7]||todayStr(),createdAt:stamp()});count++;}
+alert(count+" leads imported ✅");};
+
 function esc(s){return String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));}
 function cleanMobile(m){m=String(m||"").replace(/\D/g,"");return m.length==10?"91"+m:m;}
 function reminderText(c){return "Hello "+c.name+" 🙏\nReminder from AA Probics.\nYour order: "+c.product+" ("+c.qty+")\nStatus: "+c.status+"\nThank you!";}
@@ -291,12 +495,12 @@ window.open("https://wa.me/"+cleanMobile($("waMobile").value)+"?text="+encodeURI
 
 function csvFile(text,name){let a=document.createElement("a");
 a.href=URL.createObjectURL(new Blob([text],{type:"text/csv"}));a.download=name;a.click();}
-function downloadBackup(){
+function exportCustomers(){
 if(!customers.length)return alert("No customers found");
 let csv="Name,Mobile,Address,Product,Quantity,Source,Status,Date\n";
 customers.forEach(c=>csv+=[c.name,c.mobile,'"'+(c.address||"").replace(/"/g,'""')+'"',c.product,c.qty,c.source||"",c.status,c.date].join(",")+"\n");
-csvFile(csv,"AA-Probics-Customers.csv");
-localStorage.setItem("aaLastBackup",Date.now());checkBackup();alert("Backup Saved");}
+csvFile(csv,"AA-Probics-Leads.csv");
+localStorage.setItem("aaLastBackup",Date.now());checkBackup();}
 function downloadRegular(){
 if(!regularCustomers.length)return alert("No regular customers found");
 let csv="Name,Mobile,Address,Total Orders,Total Quantity,Last Product\n";
@@ -304,11 +508,21 @@ regularCustomers.forEach(c=>csv+=[c.name,c.mobile,'"'+(c.address||"").replace(/"
 csvFile(csv,"AA-Probics-Regular-Customers.csv");}
 function downloadInvoices(){
 if(!invoices.length)return alert("No invoices found");
-let csv="Customer,Mobile,Product,Quantity,Amount,Date,Payment\n";
+let csv="Customer,Mobile,Product,Quantity,Amount,Date,Stage\n";
 invoices.forEach(c=>csv+=[c.name,c.mobile,c.product,c.qty,c.amount,c.date,c.status].join(",")+"\n");
 csvFile(csv,"AA-Probics-Invoices.csv");}
 function checkBackup(){let last=Number(localStorage.getItem("aaLastBackup")||0);
 $("lastBackup").innerText=last?new Date(last).toLocaleDateString("en-IN"):"Never";}
+
+function addMember(){
+let m={name:$("memberName").value.trim(),email:$("memberEmail").value.trim(),
+role:$("memberRole").value,status:"Invited"};
+if(!m.name)return alert("Member Name is required");
+team.push(m);localStorage.setItem("aaTeam",JSON.stringify(team));show();alert("Member Added");}
+function deleteMember(i){team.splice(i,1);localStorage.setItem("aaTeam",JSON.stringify(team));show();}
+function toggleAutomation(i){
+let key="aaAuto"+i,on=localStorage.getItem(key)=="1";
+localStorage.setItem(key,on?"0":"1");show();}
 
 function buildRegular(){let map={};
 customers.forEach(c=>{let key=cleanMobile(c.mobile);if(!key)return;
@@ -316,29 +530,25 @@ if(!map[key])map[key]={name:c.name,mobile:c.mobile,address:c.address,product:c.p
 map[key].orders++;map[key].totalQty+=Number(c.qty||0);});
 regularCustomers=Object.values(map).filter(c=>c.orders>=2).sort((a,b)=>b.orders-a.orders);
 return map;}
-function bar(label,value,max){let w=max?Math.max(4,value/max*62):4;
-return "<div class='barRow'><div style='width:150px'>"+label+"</div><div class='bar' style='width:"+w+"%'></div><b>"+value+"</b></div>";}
-function diffText(today,yesterday){let d=today-yesterday;
-return "<span class='"+(d>=0?"up":"down")+"'>"+(d>=0?"▲ +":"▼ ")+d+"</span> <span class='muted'>vs yesterday ("+yesterday+")</span>";}
+function bar(label,value,max){let w=max?Math.max(4,value/max*58):4;
+return "<div class='barRow'><div style='width:155px'>"+label+"</div><div class='bar' style='width:"+w+"%'></div><b>"+value+"</b></div>";}
+function diffText(t,y){let d=t-y;
+return "<span class='"+(d>=0?"up":"down")+"'>"+(d>=0?"▲ +":"▼ ")+d+"</span> <span class='muted'>vs yesterday ("+y+")</span>";}
+function withinDays(date,days){
+if(!date)return true;
+return (Date.now()-new Date(date).getTime())<=days*86400000;}
 
 function show(){
 let map=buildRegular(),q=$("topSearch").value.toLowerCase();
-let today=new Date().toISOString().slice(0,10);
-let yest=new Date(Date.now()-86400000).toISOString().slice(0,10);
-let pending=customers.filter(c=>c.status=="Pending").length;
+let today=todayStr(),yest=new Date(Date.now()-86400000).toISOString().slice(0,10);
+let pending=customers.filter(c=>["Pending","In Progress","New"].includes(c.status)).length;
 let delivered=customers.filter(c=>c.status=="Delivered").length;
 let revenue=invoices.filter(c=>c.status=="Paid").reduce((s,c)=>s+Number(c.amount||0),0);
-let unpaid=invoices.filter(c=>c.status!="Paid").reduce((s,c)=>s+Number(c.amount||0),0);
-let stock=products.reduce((s,c)=>s+Number(c.stock||0),0);
-let todayLeads=customers.filter(c=>c.date==today).length;
-let yestLeads=customers.filter(c=>c.date==yest).length;
-let todayDel=customers.filter(c=>c.date==today&&c.status=="Delivered").length;
-let yestDel=customers.filter(c=>c.date==yest&&c.status=="Delivered").length;
 
-$("todayLeads").innerText=todayLeads;
-$("todayLeadsDiff").innerHTML=diffText(todayLeads,yestLeads);
-$("todayDelivered").innerText=todayDel;
-$("todayDeliveredDiff").innerHTML=diffText(todayDel,yestDel);
+$("todayLeads").innerText=customers.filter(c=>c.date==today).length;
+$("todayLeadsDiff").innerHTML=diffText(customers.filter(c=>c.date==today).length,customers.filter(c=>c.date==yest).length);
+$("todayDelivered").innerText=customers.filter(c=>c.date==today&&c.status=="Delivered").length;
+$("todayDeliveredDiff").innerHTML=diffText(customers.filter(c=>c.date==today&&c.status=="Delivered").length,customers.filter(c=>c.date==yest&&c.status=="Delivered").length);
 $("followDue").innerText=tasks.filter(c=>c.status!="Done").length;
 $("openOrders").innerText=pending;
 $("perfRevenue").innerText="₹"+revenue;
@@ -346,59 +556,123 @@ $("perfDeals").innerText=delivered;
 $("perfLeads").innerText=customers.length;
 $("perfProgress").innerText=pending;
 $("perfConversion").innerText=(customers.length?Math.round(delivered/customers.length*100):0)+"%";
-$("perfActivities").innerText=customers.length+invoices.length+tasks.length;
-$("repOrders").innerText=customers.length;
-$("repRegular").innerText=regularCustomers.length;
-$("repRevenue").innerText="₹"+revenue;
-$("repUnpaid").innerText="₹"+unpaid;
-$("repProducts").innerText=products.length;
-$("repStock").innerText=stock;
+$("perfActivities").innerText=customers.length+invoices.length+tasks.length+visits.length;
 
 let max=Math.max(customers.length,pending,delivered,regularCustomers.length,1);
 $("pipeline").innerHTML=bar("New Leads",customers.length,max)+bar("In Progress",pending,max)+bar("Delivered / Won",delivered,max)+bar("Regular ⭐",regularCustomers.length,max);
-$("reportBars").innerHTML=$("pipeline").innerHTML;
 
 let sources={};customers.forEach(c=>{let s=c.source||"Other";sources[s]=(sources[s]||0)+1;});
 let smax=Math.max(...Object.values(sources),1);
-$("leadSources").innerHTML=Object.keys(sources).length?
-Object.entries(sources).map(([k,v])=>bar(k,v,smax)).join(""):"No leads yet";
+$("leadSources").innerHTML=Object.keys(sources).length?Object.entries(sources).map(([k,v])=>bar(k,v,smax)).join(""):"No leads yet";
 
 let todays=tasks.filter(c=>c.date==today);
-$("todayTasks").innerHTML=todays.length?todays.map(c=>
-"<div class='row'><span>"+(c.status=="Done"?"✅":"⬜")+" "+esc(c.title)+"</span><b>"+esc(c.status)+"</b></div>").join("")
-:"<p class='muted'>No tasks for today 🎉</p>";
+$("todayTasks").innerHTML=todays.length?todays.map(c=>"<div class='row'><span>"+(c.status=="Done"?"✅":"⬜")+" "+esc(c.title)+"</span><b>"+esc(c.status)+"</b></div>").join(""):"<p class='muted'>No tasks for today 🎉</p>";
 
 $("recentLeads").innerHTML=customers.length?customers.slice(0,6).map(c=>
-"<div class='row'><span><span class='avatar'>"+esc((c.name||"?")[0].toUpperCase())+"</span><b>"+esc(c.name)+"</b><br><span class='muted'>"+esc(c.mobile)+" • "+esc(c.product)+"</span></span><span class='badge'>"+esc(c.status)+"</span></div>").join("")
-:"No leads yet";
+"<div class='row'><span><span class='avatar'>"+esc((c.name||"?")[0].toUpperCase())+"</span><b>"+esc(c.name)+"</b><br><span class='muted'>"+esc(c.mobile)+" • "+esc(c.product)+"</span></span><span class='badge'>"+esc(c.status)+"</span></div>").join(""):"No leads yet";
 
-let activity=[
-...customers.slice(0,4).map(c=>"👥 New lead: <b>"+esc(c.name)+"</b> - "+esc(c.product)),
-...invoices.slice(0,3).map(c=>"🧾 Invoice: <b>"+esc(c.name)+"</b> - ₹"+esc(c.amount)+" ("+esc(c.status)+")"),
-...tasks.slice(0,3).map(c=>"✅ Task: <b>"+esc(c.title)+"</b> - "+esc(c.status))];
-$("recentActivity").innerHTML=activity.length?activity.slice(0,7).map(a=>"<div class='row'><span>"+a+"</span></div>").join(""):"No activity yet";
+let activity=[...customers.slice(0,3).map(c=>"👥 New lead: <b>"+esc(c.name)+"</b>"),
+...invoices.slice(0,2).map(c=>"🧾 Invoice: <b>"+esc(c.name)+"</b> ₹"+esc(c.amount)),
+...visits.slice(0,2).map(c=>"📍 Visit: <b>"+esc(c.customer)+"</b> - "+esc(c.outcome)),
+...tasks.slice(0,2).map(c=>"✅ Task: <b>"+esc(c.title)+"</b>")];
+$("recentActivity").innerHTML=activity.length?activity.map(a=>"<div class='row'><span>"+a+"</span></div>").join(""):"No activity yet";
+
+/* Leads views */
+let stageF=$("stageFilter").value;
+let filtered=customers.map((c,i)=>({...c,_i:i})).filter(c=>
+(!stageF||c.status==stageF)&&((c.name||"")+(c.mobile||"")+(c.address||"")).toLowerCase().includes(q));
+$("leadBoard").style.display=leadView=="board"?"grid":"none";
+$("leadCalendar").style.display=leadView=="calendar"?"block":"none";
+$("leadListBox").style.display=leadView=="list"?"block":"none";
+
+$("leadBoard").innerHTML=["New","In Progress","Pending","Delivered"].map(stage=>{
+let list=filtered.filter(c=>c.status==stage);
+return "<div class='column'><h3>"+stage+" ("+list.length+")</h3>"+
+(list.length?list.map(c=>"<div class='leadCard'><b>"+esc(c.name)+"</b><br><span class='muted'>"+esc(c.mobile)+"<br>"+esc(c.product)+" • Qty "+esc(c.qty)+"</span><br><button class='wa' onclick='sendWhatsApp("+c._i+")'>WhatsApp</button></div>").join(""):"<p class='muted'>No leads</p>")+"</div>";}).join("");
+
+$("calendarList").innerHTML=filtered.length?filtered.slice().sort((a,b)=>(a.date||"").localeCompare(b.date||""))
+.map(c=>"<div class='row'><span>📅 <b>"+esc(c.date)+"</b> - "+esc(c.name)+"</span><span class='badge'>"+esc(c.status)+"</span></div>").join(""):"No leads";
 
 $("customerList").innerHTML="";
-customers.forEach((c,i)=>{
+filtered.forEach(c=>{
 let count=map[cleanMobile(c.mobile)]?.orders||1,reg=count>=2;
-if(((c.name||"")+(c.mobile||"")+(c.address||"")).toLowerCase().includes(q)){
-$("customerList").innerHTML+="<tr class='"+(reg?"regularRow":"")+"'><td><b>"+esc(c.name)+"</b>"+(reg?" <span class='badge'>⭐ REGULAR x"+count+"</span>":"")+"</td><td>"+esc(c.mobile)+"</td><td>"+esc(c.address)+"</td><td>"+esc(c.product)+"</td><td>"+esc(c.qty)+"</td><td>"+esc(c.source||"Other")+"</td><td>"+esc(c.date)+"</td><td><select onchange=\"updateField('customers','"+c.id+"','status',this.value)\"><option "+(c.status=="Pending"?"selected":"")+">Pending</option><option "+(c.status=="Delivered"?"selected":"")+">Delivered</option></select></td><td><button class='wa' onclick='sendWhatsApp("+i+")'>WhatsApp</button><button onclick='sendSMS("+i+")'>SMS</button><button class='red' onclick=\"deleteItem('customers','"+c.id+"')\">Delete</button></td></tr>";}});
+$("customerList").innerHTML+="<tr class='"+(reg?"regularRow":"")+"'><td><b>"+esc(c.name)+"</b>"+(reg?" <span class='badge'>⭐ x"+count+"</span>":"")+"</td><td>"+esc(c.mobile)+"</td><td>"+esc(c.address)+"</td><td>"+esc(c.product)+"</td><td>"+esc(c.qty)+"</td><td>"+esc(c.source||"Other")+"</td><td>"+esc(c.date)+"</td><td><select onchange=\"updateField('customers','"+c.id+"','status',this.value)\">"+
+["New","In Progress","Pending","Delivered"].map(s=>"<option "+(c.status==s?"selected":"")+">"+s+"</option>").join("")+
+"</select></td><td><button class='wa' onclick='sendWhatsApp("+c._i+")'>WhatsApp</button><button onclick='sendSMS("+c._i+")'>SMS</button><button class='red' onclick=\"deleteItem('customers','"+c.id+"')\">Delete</button></td></tr>";});
 
+/* Contacts */
+$("contactList").innerHTML=contacts.length?"":"<tr><td colspan='6'>No contacts yet</td></tr>";
+contacts.forEach(c=>{
+$("contactList").innerHTML+="<tr><td><b>"+esc(c.first+" "+(c.last||""))+"</b></td><td>"+esc(c.company)+"</td><td>"+esc(c.mobile)+"</td><td>"+esc(c.email)+"</td><td>"+esc(c.city)+"</td><td><button class='red' onclick=\"deleteItem('contacts','"+c.id+"')\">Delete</button></td></tr>";});
+
+/* Regular */
 $("regularList").innerHTML=regularCustomers.length?"":"<tr><td colspan='7'>No regular customers yet</td></tr>";
 regularCustomers.forEach((c,i)=>{
 $("regularList").innerHTML+="<tr class='regularRow'><td><b>"+esc(c.name)+"</b> <span class='badge'>⭐ REGULAR</span></td><td>"+esc(c.mobile)+"</td><td>"+esc(c.address)+"</td><td>"+c.orders+"</td><td>"+c.totalQty+"</td><td>"+esc(c.product)+"</td><td><button class='wa' onclick='regularWhatsApp("+i+")'>WhatsApp</button></td></tr>";});
 
+/* Payments board */
+let payStages=["Not billed","Quote accepted","Invoiced","Part paid","Overdue","Follow-up","Paid"];
+let payF=$("payFilter").value;
+$("paymentBoard").innerHTML=payStages.filter(s=>!payF||s==payF).map(stage=>{
+let list=invoices.filter(c=>c.status==stage||(stage=="Invoiced"&&c.status=="Unpaid"));
+let total=list.reduce((s,c)=>s+Number(c.amount||0),0);
+return "<div class='column'><h3>"+stage+" ("+list.length+")</h3><p class='muted'>₹"+total+"</p>"+
+(list.length?list.map(c=>"<div class='leadCard'><b>"+esc(c.name)+"</b><br><span class='muted'>"+esc(c.product)+"<br>₹"+esc(c.amount)+" • "+esc(c.date)+"</span></div>").join(""):"<p class='muted'>No payments</p>")+"</div>";}).join("");
+
 $("invoiceList").innerHTML=invoices.length?"":"<tr><td colspan='8'>No invoices yet</td></tr>";
 invoices.forEach(c=>{
-$("invoiceList").innerHTML+="<tr><td>"+esc(c.name)+"</td><td>"+esc(c.mobile)+"</td><td>"+esc(c.product)+"</td><td>"+esc(c.qty)+"</td><td>₹"+esc(c.amount)+"</td><td>"+esc(c.date)+"</td><td><select onchange=\"updateField('invoices','"+c.id+"','status',this.value)\"><option "+(c.status=="Unpaid"?"selected":"")+">Unpaid</option><option "+(c.status=="Paid"?"selected":"")+">Paid</option></select></td><td><button class='red' onclick=\"deleteItem('invoices','"+c.id+"')\">Delete</button></td></tr>";});
+$("invoiceList").innerHTML+="<tr><td>"+esc(c.name)+"</td><td>"+esc(c.mobile)+"</td><td>"+esc(c.product)+"</td><td>"+esc(c.qty)+"</td><td>₹"+esc(c.amount)+"</td><td>"+esc(c.date)+"</td><td><select onchange=\"updateField('invoices','"+c.id+"','status',this.value)\">"+
+payStages.map(s=>"<option "+(c.status==s?"selected":"")+">"+s+"</option>").join("")+
+"</select></td><td><button class='red' onclick=\"deleteItem('invoices','"+c.id+"')\">Delete</button></td></tr>";});
 
-$("productList").innerHTML=products.length?"":"<tr><td colspan='4'>No products yet</td></tr>";
+/* Products */
+$("productList").innerHTML=products.length?"":"<tr><td colspan='9'>No products yet</td></tr>";
 products.forEach(c=>{
-$("productList").innerHTML+="<tr><td>"+esc(c.name)+"</td><td>₹"+esc(c.price)+"</td><td>"+esc(c.stock)+"</td><td><button class='red' onclick=\"deleteItem('products','"+c.id+"')\">Delete</button></td></tr>";});
+$("productList").innerHTML+="<tr><td>"+(c.photo?"<img class='prodImg' src='"+c.photo+"'>":"📦")+"</td><td><b>"+esc(c.name)+"</b></td><td>"+esc(c.desc)+"</td><td>₹"+esc(c.price)+"</td><td>"+esc(c.unit||"pcs")+"</td><td>"+esc(c.category)+"</td><td>"+esc(c.gst||"18%")+"</td><td>"+esc(c.stock)+"</td><td><button class='red' onclick=\"deleteItem('products','"+c.id+"')\">Delete</button></td></tr>";});
 
+/* Tasks */
 $("taskList").innerHTML=tasks.length?"":"<tr><td colspan='4'>No tasks yet</td></tr>";
 tasks.forEach(c=>{
 $("taskList").innerHTML+="<tr><td>"+esc(c.title)+"</td><td>"+esc(c.date)+"</td><td><select onchange=\"updateField('tasks','"+c.id+"','status',this.value)\"><option "+(c.status=="Pending"?"selected":"")+">Pending</option><option "+(c.status=="Done"?"selected":"")+">Done</option></select></td><td><button class='red' onclick=\"deleteItem('tasks','"+c.id+"')\">Delete</button></td></tr>";});
+
+/* Field visits */
+let range=Number($("visitRange").value),pf=$("visitPurposeFilter").value,of=$("visitOutcomeFilter").value,vq=$("visitSearch").value.toLowerCase();
+let vlist=visits.filter(c=>(range==0?c.date==today:withinDays(c.date,range))&&(!pf||c.purpose==pf)&&(!of||c.outcome==of)&&(c.customer||"").toLowerCase().includes(vq));
+$("visitCount").innerText=vlist.length;
+$("visitDelivered").innerText=vlist.filter(c=>c.outcome=="Delivered").length;
+$("visitOrders").innerText=vlist.filter(c=>c.outcome=="Order Placed").length;
+$("visitPayments").innerText=vlist.filter(c=>c.outcome=="Payment Collected").length;
+$("visitList").innerHTML=vlist.length?"":"<tr><td colspan='8'>No visits found</td></tr>";
+vlist.forEach(c=>{
+$("visitList").innerHTML+="<tr><td><b>"+esc(c.customer)+"</b></td><td>"+esc(c.mobile)+"</td><td>"+esc(c.purpose)+"</td><td><span class='badge'>"+esc(c.outcome)+"</span></td><td>"+(c.place?"<a target='_blank' href='https://www.google.com/maps/search/"+encodeURIComponent(c.place)+"'>📍 "+esc(c.place)+"</a>":"")+"</td><td>"+esc(c.date)+"</td><td>"+esc(c.notes)+"</td><td><button class='red' onclick=\"deleteItem('visits','"+c.id+"')\">Delete</button></td></tr>";});
+$("visitSummary").innerHTML=bar("Total Visits",vlist.length,Math.max(vlist.length,1))+
+bar("Delivered",vlist.filter(c=>c.outcome=="Delivered").length,Math.max(vlist.length,1))+
+bar("Order Placed",vlist.filter(c=>c.outcome=="Order Placed").length,Math.max(vlist.length,1));
+
+/* Reports */
+let days=Number($("reportDays").value);
+let rc=customers.filter(c=>withinDays(c.date,days));
+let ri=invoices.filter(c=>withinDays(c.date,days));
+let rDel=rc.filter(c=>c.status=="Delivered").length;
+let rRev=ri.filter(c=>c.status=="Paid").reduce((s,c)=>s+Number(c.amount||0),0);
+$("repRevenue").innerText="₹"+rRev;
+$("repDeals").innerText=rDel;
+$("repWin").innerText=(rc.length?Math.round(rDel/rc.length*100):0)+"%";
+$("repAvg").innerText="₹"+(rDel?Math.round(rRev/rDel):0);
+$("repLeads").innerText=rc.length;
+$("repRegular").innerText=regularCustomers.length;
+$("reportBars").innerHTML=bar("New Leads",rc.length,Math.max(rc.length,1))+
+bar("Delivered",rDel,Math.max(rc.length,1))+bar("Paid Invoices",ri.filter(c=>c.status=="Paid").length,Math.max(ri.length,1));
+$("winBox").innerHTML="<h2>"+(rc.length?Math.round(rDel/rc.length*100):0)+"%</h2><p class='muted'>"+rDel+" won out of "+rc.length+" leads</p>";
+
+/* Automation */
+$("automationList").innerHTML=templates.map((t,i)=>{
+let on=localStorage.getItem("aaAuto"+i)=="1";
+return "<div class='row'><span>⚡ <b>"+t+"</b></span><button class='"+(on?"":"light")+"' onclick='toggleAutomation("+i+")'>"+(on?"Enabled ✅":"Enable")+"</button></div>";}).join("");
+
+/* Team */
+$("teamList").innerHTML=team.map((m,i)=>
+"<tr><td><b>"+esc(m.name)+"</b></td><td>"+esc(m.email)+"</td><td>"+esc(m.role)+"</td><td>All features</td><td><span class='badge'>"+esc(m.status)+"</span></td><td>"+(i?"<button class='red' onclick='deleteMember("+i+")'>Remove</button>":"")+"</td></tr>").join("");
 checkBackup();
 }
 </script></body></html>

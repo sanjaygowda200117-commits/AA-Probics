@@ -22,12 +22,25 @@ button{background:#0b6b43;color:#fff;border:0;padding:11px 16px;border-radius:10
 table{width:100%;border-collapse:collapse;margin-top:15px}
 th,td{padding:11px;border-bottom:1px solid #ddd;text-align:left}
 th{background:#0b3d2a;color:#fff}
+#loginBox{max-width:420px;margin:60px auto}
+#app{display:none}
 </style>
 </head>
 <body>
 <header><h1>AA PROBICS</h1><div class="sub">Premium Admin Dashboard</div></header>
-<div class="wrap">
-<div id="backupAlert">⚠️ Weekly backup time aaytu bro! Customer details save madoke Download Backup click madi.
+
+<div class="box" id="loginBox">
+<h2>Admin Login</h2>
+<input id="loginEmail" type="email" placeholder="Email"><br><br>
+<input id="loginPass" type="password" placeholder="Password"><br><br>
+<button class="gold" id="loginBtn" style="width:100%">Login</button>
+<p id="loginMsg" style="color:#c0392b"></p>
+</div>
+
+<div class="wrap" id="app">
+<button class="red" id="logoutBtn" style="float:right">Logout</button>
+<div style="clear:both"></div>
+<div id="backupAlert">⚠️ Weekly backup time aaytu bro!
 <button class="gold" onclick="downloadBackup()">Download Backup</button></div>
 
 <div class="cards">
@@ -62,67 +75,100 @@ th{background:#0b3d2a;color:#fff}
 </div>
 </div>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-const $=id=>document.getElementById(id);
-let customers=JSON.parse(localStorage.getItem("aaCustomers")||"[]");
-
-$("saveBtn").addEventListener("click",function(){
-let c={name:$("custName").value.trim(),mobile:$("custMobile").value.trim(),product:$("custProduct").value.trim(),qty:$("custQty").value,status:$("custStatus").value,date:$("custDate").value,address:$("custAddress").value.trim()};
-if(!c.name||!c.mobile){alert("Name and Mobile Number hakbeku bro");return;}
-customers.unshift(c);
-localStorage.setItem("aaCustomers",JSON.stringify(customers));
-["custName","custMobile","custProduct","custQty","custDate","custAddress"].forEach(id=>$(id).value="");
-show();alert("Customer Saved Bro");
+firebase.initializeApp({
+  apiKey: "AIzaSyCKAKTuKHi5nT6xRKSdMDw7nNlJ_2MOXsM",
+  authDomain: "aa-probics.firebaseapp.com",
+  projectId: "aa-probics",
+  storageBucket: "aa-probics.firebasestorage.app",
+  messagingSenderId: "217175609655",
+  appId: "1:217175609655:web:25542fd669d9ca7f9c4ab2"
 });
+const auth=firebase.auth(), db=firebase.firestore();
+const $=id=>document.getElementById(id);
+let customers=[], unsub=null;
+
+$("loginBtn").onclick=()=>{
+  $("loginMsg").innerText="Login aagtide...";
+  auth.signInWithEmailAndPassword($("loginEmail").value.trim(),$("loginPass").value)
+  .catch(e=>$("loginMsg").innerText="Email athava password tappu bro");
+};
+$("logoutBtn").onclick=()=>auth.signOut();
+
+auth.onAuthStateChanged(user=>{
+  if(user){
+    $("loginBox").style.display="none";
+    $("app").style.display="block";
+    unsub=db.collection("customers").orderBy("createdAt","desc")
+      .onSnapshot(s=>{
+        customers=s.docs.map(d=>({id:d.id,...d.data()}));
+        show();
+      },e=>alert("Database error: "+e.message));
+  }else{
+    if(unsub)unsub();
+    $("loginBox").style.display="block";
+    $("app").style.display="none";
+  }
+});
+
+$("saveBtn").onclick=async()=>{
+  let c={name:$("custName").value.trim(),mobile:$("custMobile").value.trim(),
+  product:$("custProduct").value.trim(),qty:$("custQty").value,
+  status:$("custStatus").value,date:$("custDate").value,
+  address:$("custAddress").value.trim(),
+  createdAt:firebase.firestore.FieldValue.serverTimestamp()};
+  if(!c.name||!c.mobile){alert("Name and Mobile Number hakbeku bro");return;}
+  try{
+    await db.collection("customers").add(c);
+    ["custName","custMobile","custProduct","custQty","custDate","custAddress"].forEach(id=>$(id).value="");
+    alert("Customer Saved Bro");
+  }catch(e){alert("Save aaglilla: "+e.message);}
+};
 
 $("searchBox").addEventListener("input",show);
-
-function cleanMobile(m){m=m.replace(/\D/g,"");if(m.length==10)m="91"+m;return m;}
-function reminderText(c){
-return "Hello "+c.name+" 🙏\nReminder from AA Probics.\nYour order: "+c.product+" ("+c.qty+")\nStatus: "+c.status+"\nPlease reply for any help. Thank you!";
-}
-function sendSMS(i){
-let c=customers[i];
-location.href="sms:"+c.mobile+"?&body="+encodeURIComponent(reminderText(c));
-}
-function sendWhatsApp(i){
-let c=customers[i];
-window.open("https://wa.me/"+cleanMobile(c.mobile)+"?text="+encodeURIComponent(reminderText(c)),"_blank");
-}
-function delCustomer(i){
-if(confirm("Delete madbeka?")){customers.splice(i,1);localStorage.setItem("aaCustomers",JSON.stringify(customers));show();}
+function esc(s){return String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));}
+function cleanMobile(m){m=String(m).replace(/\D/g,"");if(m.length==10)m="91"+m;return m;}
+function reminderText(c){return "Hello "+c.name+" 🙏\nReminder from AA Probics.\nYour order: "+c.product+" ("+c.qty+")\nStatus: "+c.status+"\nPlease reply for any help. Thank you!";}
+function sendSMS(i){location.href="sms:"+customers[i].mobile+"?&body="+encodeURIComponent(reminderText(customers[i]));}
+function sendWhatsApp(i){window.open("https://wa.me/"+cleanMobile(customers[i].mobile)+"?text="+encodeURIComponent(reminderText(customers[i])),"_blank");}
+async function delCustomer(i){
+  if(confirm("Delete madbeka?")){
+    try{await db.collection("customers").doc(customers[i].id).delete();}
+    catch(e){alert("Delete aaglilla: "+e.message);}
+  }
 }
 function downloadBackup(){
-if(customers.length==0){alert("Customer illa bro");return;}
-let csv="Name,Mobile,Product,Quantity,Status,Date,Address\n";
-customers.forEach(c=>{
-csv+=[c.name,c.mobile,c.product,c.qty,c.status,c.date,'"'+(c.address||"").replace(/"/g,'""')+'"'].join(",")+"\n";
-});
-let a=document.createElement("a");
-a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
-a.download="AA-Probics-Customers-"+new Date().toISOString().slice(0,10)+".csv";
-a.click();
-localStorage.setItem("aaLastBackup",Date.now());
-checkBackup();alert("Backup Saved Bro");
+  if(!customers.length){alert("Customer illa bro");return;}
+  let csv="Name,Mobile,Product,Quantity,Status,Date,Address\n";
+  customers.forEach(c=>{csv+=[c.name,c.mobile,c.product,c.qty,c.status,c.date,'"'+(c.address||"").replace(/"/g,'""')+'"'].join(",")+"\n";});
+  let a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+  a.download="AA-Probics-Customers-"+new Date().toISOString().slice(0,10)+".csv";
+  a.click();
+  localStorage.setItem("aaLastBackup",Date.now());
+  checkBackup();alert("Backup Saved Bro");
 }
 function checkBackup(){
-let last=Number(localStorage.getItem("aaLastBackup")||0);
-$("lastBackup").innerText=last?new Date(last).toLocaleDateString("en-IN"):"Never";
-if(!last||Date.now()-last>7*24*60*60*1000){$("backupAlert").style.display="block";}
-else{$("backupAlert").style.display="none";}
+  let last=Number(localStorage.getItem("aaLastBackup")||0);
+  $("lastBackup").innerText=last?new Date(last).toLocaleDateString("en-IN"):"Never";
+  $("backupAlert").style.display=(!last||Date.now()-last>7*24*60*60*1000)?"block":"none";
 }
 function show(){
-let q=$("searchBox").value.toLowerCase();
-$("customerList").innerHTML="";
-customers.forEach(function(c,i){
-if((c.name+c.mobile).toLowerCase().includes(q)){
-$("customerList").innerHTML+="<tr><td>"+c.name+"</td><td>"+c.mobile+"</td><td>"+c.product+"</td><td>"+c.qty+"</td><td>"+c.status+"</td><td><button class='wa' onclick='sendWhatsApp("+i+")'>WhatsApp Reminder</button><button onclick='sendSMS("+i+")'>Send SMS</button><button class='red' onclick='delCustomer("+i+")'>Delete</button></td></tr>";
-}});
-$("totalCount").innerText=customers.length;
-$("pendingCount").innerText=customers.filter(c=>c.status=="Pending").length;
-$("deliveredCount").innerText=customers.filter(c=>c.status=="Delivered").length;
+  let q=$("searchBox").value.toLowerCase();
+  $("customerList").innerHTML="";
+  customers.forEach((c,i)=>{
+    if(((c.name||"")+(c.mobile||"")).toLowerCase().includes(q)){
+      $("customerList").innerHTML+="<tr><td>"+esc(c.name)+"</td><td>"+esc(c.mobile)+"</td><td>"+esc(c.product)+"</td><td>"+esc(c.qty)+"</td><td>"+esc(c.status)+"</td><td><button class='wa' onclick='sendWhatsApp("+i+")'>WhatsApp Reminder</button><button onclick='sendSMS("+i+")'>Send SMS</button><button class='red' onclick='delCustomer("+i+")'>Delete</button></td></tr>";
+    }
+  });
+  $("totalCount").innerText=customers.length;
+  $("pendingCount").innerText=customers.filter(c=>c.status=="Pending").length;
+  $("deliveredCount").innerText=customers.filter(c=>c.status=="Delivered").length;
 }
-show();checkBackup();
+checkBackup();
 </script>
 </body>
 </html>
